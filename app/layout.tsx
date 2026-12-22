@@ -11,14 +11,14 @@ const sans = Familjen_Grotesk({
   variable: "--font-sans",
 });
 
-const description = "Portfolio of Jash Jivani, an Information Technology undergraduate at DJSCE, Mumbai, working across audit analytics, Generative AI and full-stack development.";
+const description = "Jash Jivani is an IT undergraduate at DJSCE, Mumbai, working on audit analytics, data pipelines and generative AI.";
 
 export const metadata: Metadata = {
-  title: "Jash Jivani | About",
+  title: "Jash Jivani | Audit analytics and data",
   metadataBase: new URL("https://jashjivani.dev"),
   description,
   openGraph: {
-    title: "Jash Jivani | About",
+    title: "Jash Jivani | Audit analytics and data",
     url: "https://jashjivani.dev",
     siteName: "jashjivani.dev",
     locale: "en-US",
@@ -28,15 +28,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jash Jivani | About",
+    title: "Jash Jivani | Audit analytics and data",
     description,
     images: ["/opengraph-image.png"],
   },
   alternates: {
     canonical: "https://jashjivani.dev",
   },
-  icons: { icon: [{ url: "/favicon.ico?v=2", type: "image/x-icon" }, { url: "/icon.svg?v=2", type: "image/svg+xml" }, { url: "/icon-192.png?v=2", type: "image/png", sizes: "192x192" }, { url: "/icon-512.png?v=2", type: "image/png", sizes: "512x512" }, { url: "/maskable-icon-512.png?v=2", type: "image/png", sizes: "512x512" }], apple: "/apple-touch-icon.png?v=2" },
-  manifest: "/site.webmanifest?v=2",
+  icons: { icon: [{ url: "/favicon.ico?v=3", type: "image/x-icon" }, { url: "/icon.svg?v=3", type: "image/svg+xml" }, { url: "/icon-192.png?v=3", type: "image/png", sizes: "192x192" }, { url: "/icon-512.png?v=3", type: "image/png", sizes: "512x512" }, { url: "/maskable-icon-512.png?v=3", type: "image/png", sizes: "512x512" }], apple: "/apple-touch-icon.png?v=3" },
+  manifest: "/site.webmanifest?v=3",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#10271e" };

@@ -1,70 +1,29 @@
 import type { Metadata } from "next";
-import { BiSolidDownload, BiLinkExternal } from "react-icons/bi";
 import PageHeading from "@/components/shared/PageHeading";
-import Social from "@/components/shared/Social";
+
+const pdf = "/resume/jash-jivani-resume.pdf";
+const title = "Jash Jivani | Resume";
+const description = "Read or download the one-page resume of Jash Jivani.";
 
 export const metadata: Metadata = {
-  title: "Jash Jivani | Resume",
-  description: "Portfolio of Jash Jivani, an Information Technology undergraduate at DJSCE, Mumbai, working across audit analytics, Generative AI and full-stack development.",
+  title,
+  description,
   alternates: { canonical: "https://jashjivani.dev/resume" },
-  openGraph: { title: "Jash Jivani | Resume", url: "https://jashjivani.dev/resume", images: "/opengraph-image.png" },
-  twitter: { card: "summary_large_image", title: "Jash Jivani | Resume", description: "Portfolio of Jash Jivani, an Information Technology undergraduate at DJSCE, Mumbai, working across audit analytics, Generative AI and full-stack development.", images: ["/opengraph-image.png"] },
+  openGraph: { title, description, url: "https://jashjivani.dev/resume", images: "/opengraph-image.png" },
+  twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image.png"] },
 };
 
 export default function Resume() {
   return (
-    <main id="content" className="max-w-7xl mx-auto md:px-16 px-4 sm:px-6">
-      <PageHeading title="Resume" description="View or download my resume." />
-      <div>
-        <div className="flex flex-col sm:flex-row flex-wrap gap-3 mb-6">
-          <a
-            href="/resume/jash-jivani-resume.pdf"
-            target="_blank"
-            rel="noreferrer noopener"
-            className="resume-action w-full sm:w-auto min-h-11 inline-flex items-center justify-center gap-x-2 rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-500 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
-          >
-            <BiLinkExternal className="h-4 w-4" />
-            Open in new tab
-          </a>
-          <a
-            href="/resume/jash-jivani-resume.pdf"
-            download="Jash_Jivani_Resume.pdf"
-            className="resume-action w-full sm:w-auto min-h-11 inline-flex items-center justify-center gap-x-2 rounded-lg border border-zinc-700 bg-zinc-800/80 px-5 py-2.5 text-sm font-semibold text-zinc-200 hover:bg-zinc-700/80 transition-colors"
-          >
-            <BiSolidDownload className="h-4 w-4" />
-            Download Resume
-          </a>
-        </div>
-        <div className="resume-fallback md:hidden rounded-xl border border-zinc-800 bg-zinc-900/80 p-6 mb-8 text-center">
-          <p className="text-zinc-300 font-medium mb-2">Viewing on mobile</p>
-          <p className="text-zinc-400 text-sm mb-4">
-            For the optimal reading experience on mobile devices, open or download the PDF directly.
-          </p>
-          <a
-            href="/resume/jash-jivani-resume.pdf"
-            target="_blank"
-            rel="noreferrer noopener"
-            className="inline-flex items-center gap-2 text-sm font-medium text-emerald-400"
-          >
-            <BiLinkExternal className="h-4 w-4" />
-            Tap here to open PDF
-          </a>
-        </div>
-        <div className="resume-viewer hidden md:block w-full overflow-hidden rounded-xl border border-zinc-800 shadow-sm bg-zinc-900/60">
-          <iframe
-            title="Jash Jivani resume"
-            src="/resume/jash-jivani-resume.pdf"
-            loading="lazy"
-            className="w-full h-[75dvh] min-h-[500px]"
-          />
-        </div>
+    <main id="content" className="page">
+      <PageHeading title="Resume" description="One page, PDF." />
+      <div className="flex flex-wrap gap-3">
+        <a href={pdf} target="_blank" rel="noreferrer noopener" className="btn btn-primary">Open resume</a>
+        <a href={pdf} download="Jash_Jivani_Resume.pdf" className="btn btn-secondary">Download resume</a>
       </div>
-      <section className="resume-contact mt-20">
-        <h2 className="font-incognito text-3xl mb-4 font-bold tracking-tight text-white">
-          Get in touch
-        </h2>
-        <Social />
-      </section>
+      <div className="mt-10 hidden rounded-[6px] bg-raised p-2 desk:block">
+        <iframe title="Resume of Jash Jivani" src={pdf} loading="lazy" className="block h-[80dvh] min-h-[600px] w-full" />
+      </div>
     </main>
   );
 }

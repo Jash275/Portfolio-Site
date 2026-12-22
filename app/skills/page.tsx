@@ -1,43 +1,42 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHeading from "@/components/shared/PageHeading";
 import { skillGroups } from "@/data/skills";
 
+const title = "Jash Jivani | Skills";
+const description = "Tools and methods Jash Jivani uses, with links to the projects that show them.";
+
 export const metadata: Metadata = {
-  title: "Jash Jivani | Skills",
-  description: "Portfolio of Jash Jivani, an Information Technology undergraduate at DJSCE, Mumbai, working across audit analytics, Generative AI and full-stack development.",
+  title,
+  description,
   alternates: { canonical: "https://jashjivani.dev/skills" },
-  openGraph: { title: "Jash Jivani | Skills", url: "https://jashjivani.dev/skills", images: "/opengraph-image.png" },
-  twitter: { card: "summary_large_image", title: "Jash Jivani | Skills", description: "Portfolio of Jash Jivani, an Information Technology undergraduate at DJSCE, Mumbai, working across audit analytics, Generative AI and full-stack development.", images: ["/opengraph-image.png"] },
+  openGraph: { title, description, url: "https://jashjivani.dev/skills", images: "/opengraph-image.png" },
+  twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image.png"] },
 };
 
 export default function Skills() {
   return (
-    <main id="content" className="max-w-7xl mx-auto md:px-16 px-4 sm:px-6">
-      <PageHeading
-        title="Skills"
-        description="Technical domains, tools, and platforms I work with."
-      />
-      <div className="grid md:grid-cols-2 grid-cols-1 gap-4 sm:gap-6 mb-12">
-        {skillGroups.map((group, index) => (
-          <div key={group.name}>
-            <section className="skill-group bg-zinc-900/80 border border-zinc-800 hover:border-zinc-700 p-6 rounded-xl shadow-sm transition-all">
-              <h2 className="text-xl font-semibold tracking-tight text-zinc-100 mb-4">
-                {group.name}
-              </h2>
-              <div className="flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <span
-                    key={item}
-                    className="skill-badge bg-zinc-800/80 text-zinc-300 border border-zinc-700/60 rounded-md px-3 py-1 text-sm font-mono"
-                  >
-                    {item}
-                  </span>
+    <main id="content" className="page">
+      <PageHeading title="Skills" description="What I use, and the projects where you can see it." />
+      {skillGroups.map(({ name, items, projects, usedIn }) => (
+        <section key={name} className="grid gap-x-5 gap-y-4 border-t border-rule py-8 last:border-b desk:grid-cols-12">
+          <h2 className="text-title desk:col-span-4">{name}</h2>
+          <div className="desk:col-span-8">
+            <p className="max-w-[34em]">{items.join(", ")}.</p>
+            {usedIn && <p className="mt-3 text-muted">Used in: {usedIn}</p>}
+            {projects && (
+              <div className="mt-1 flex flex-wrap items-center gap-x-5 text-muted">
+                <span>Used in:</span>
+                {projects.map((project) => (
+                  <Link key={project.slug} href={`/projects/${project.slug}`} className="link inline-flex min-h-[44px] items-center">
+                    {project.name}
+                  </Link>
                 ))}
               </div>
-            </section>
+            )}
           </div>
-        ))}
-      </div>
+        </section>
+      ))}
     </main>
   );
 }
