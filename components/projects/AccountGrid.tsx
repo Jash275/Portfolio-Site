@@ -92,6 +92,7 @@ function createGrid(canvas: HTMLCanvasElement, onChange: (view: View) => void) {
 
   function enter(next: Mode, keepChecked = false) {
     stopTimers();
+    if (cols === 0) resize();
     mode = next;
     if (!keepChecked) {
       seen.fill(0);
@@ -205,8 +206,13 @@ function createGrid(canvas: HTMLCanvasElement, onChange: (view: View) => void) {
     onScreen = entries[entries.length - 1].isIntersecting;
     updateTimer();
   });
-  resize();
-  resizeObserver.observe(canvas);
+  // The first drawing waits until the grid is close to the screen, so it does not slow the page load.
+  const nearObserver = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    nearObserver.disconnect();
+    resizeObserver.observe(canvas);
+  }, { rootMargin: "200px" });
+  nearObserver.observe(canvas);
   viewObserver.observe(canvas);
   document.addEventListener("visibilitychange", updateTimer);
 
@@ -216,6 +222,7 @@ function createGrid(canvas: HTMLCanvasElement, onChange: (view: View) => void) {
       stopTimers();
       resizeObserver.disconnect();
       viewObserver.disconnect();
+      nearObserver.disconnect();
       document.removeEventListener("visibilitychange", updateTimer);
     },
   };
