@@ -44,14 +44,14 @@ type codeTypes = {
 export default function CodeBlock({ value }: codeTypes) {
   return (
     <div className="codeblock-panel my-6">
-      <div className="codeblock-header flex items-center justify-between bg-zinc-50 dark:bg-[#141414] border dark:border-zinc-800 border-zinc-200 rounded-t-lg px-4 py-3 translate-y-2">
+      <div className="codeblock-header flex items-center justify-between bg-[#141414] border border-zinc-800 rounded-t-lg px-4 py-3 translate-y-2">
         {value.filename && <p className="text-sm">{value.filename}</p>}
         <Clipboard content={value.code} />
       </div>
       <Refractor
         language={value.language ?? "jsx"}
         value={value.code}
-        className="text-sm border-x border-b dark:border-zinc-800 border-zinc-200 rounded-b-lg tracking-normal"
+        className="text-sm border-x border-b border-zinc-800 rounded-b-lg tracking-normal"
       />
     </div>
   );

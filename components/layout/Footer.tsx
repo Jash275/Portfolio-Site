@@ -2,17 +2,17 @@ import Image from "next/image";
 
 export default function Footer() {
   return (
-    <footer className="site-footer border-t dark:border-zinc-800 border-zinc-100 mt-24 md:mt-36 lg:min-h-[220px] min-h-full relative">
+    <footer className="site-footer border-t border-zinc-800 mt-24 md:mt-36 lg:min-h-[220px] min-h-full relative">
       <div className="max-w-7xl mx-auto flex lg:flex-row flex-col items-center lg:justify-between justify-center gap-y-4 md:px-16 px-4 sm:px-6 py-12 md:py-16">
         <div className="flex md:flex-row flex-col items-center gap-x-2">
           <h3 className="font-inter">Built with:</h3>
-          <ul className="flex items-center gap-x-2 text-sm dark:text-zinc-600 text-zinc-400 md:mt-0 mt-3">
+          <ul className="flex items-center gap-x-2 text-sm text-zinc-600 md:mt-0 mt-3">
             <li>
               <a
                 href="https://nextjs.org"
                 rel="noreferrer noopener"
                 target="_blank"
-                className="footer-link flex items-center gap-x-2 dark:text-white text-zinc-600 hover:underline"
+                className="footer-link flex items-center gap-x-2 text-white hover:underline"
               >
                 <Image
                   src="/icons/nextjs.svg"
@@ -28,7 +28,7 @@ export default function Footer() {
                 href="https://vercel.com"
                 rel="noreferrer noopener"
                 target="_blank"
-                className="footer-link flex items-center gap-x-2 dark:text-white text-zinc-600 hover:underline"
+                className="footer-link flex items-center gap-x-2 text-white hover:underline"
               >
                 <Image
                   src="/icons/vercel.svg"

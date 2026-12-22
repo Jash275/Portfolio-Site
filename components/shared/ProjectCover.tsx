@@ -2,7 +2,7 @@ import ProjectIcon from "./ProjectIcon";
 
 export default function ProjectCover({ title, category, icon }: { title: string; category: string; icon: string }) {
   return (
-    <div className="project-cover relative aspect-[1200/630] w-full overflow-hidden rounded-xl border dark:border-zinc-800 border-zinc-100 dark:bg-primary-bg bg-zinc-50">
+    <div className="project-cover relative aspect-[1200/630] w-full overflow-hidden rounded-xl border border-zinc-800 bg-primary-bg">
       <svg viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice" className="project-cover-art absolute inset-0 h-full w-full text-primary-color" aria-hidden="true">
         <g fill="none" stroke="currentColor" strokeOpacity=".16" strokeWidth="2">
           <path d="m840 80 145 84v168l-145 84-145-84V164z"/><path d="m840 248 145-84m-145 84v168m0-168-145-84"/>

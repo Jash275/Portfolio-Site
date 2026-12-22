@@ -55,13 +55,13 @@ export default function MobileMenu() {
         aria-expanded={navShow}
         type="button"
         onClick={onToggleNav}
-        className="mobile-menu-toggle md:hidden min-h-11 min-w-11 grid place-items-center dark:bg-primary-bg bg-secondary-bg border dark:border-zinc-800 border-zinc-200 rounded-md p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-color"
+        className="mobile-menu-toggle md:hidden min-h-11 min-w-11 grid place-items-center bg-primary-bg border border-zinc-800 rounded-md p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-color"
       >
         <RxHamburgerMenu className="text-xl" />
       </button>
       <div
         aria-hidden={!navShow}
-        className={`mobile-menu-panel md:hidden fixed left-0 top-0 z-10 h-[100dvh] w-full transform dark:bg-zinc-900 bg-white ${
+        className={`mobile-menu-panel md:hidden fixed left-0 top-0 z-10 h-[100dvh] w-full transform bg-zinc-900 ${
           navShow ? "mobile-menu-open" : "mobile-menu-closed"
         }`}
       >
@@ -75,7 +75,7 @@ export default function MobileMenu() {
             aria-expanded={navShow}
             type="button"
             onClick={onToggleNav}
-            className="mobile-menu-toggle md:hidden min-h-11 min-w-11 grid place-items-center dark:bg-primary-bg bg-secondary-bg border dark:border-zinc-800 border-zinc-200 rounded-full p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-color"
+            className="mobile-menu-toggle md:hidden min-h-11 min-w-11 grid place-items-center bg-primary-bg border border-zinc-800 rounded-full p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-color"
           >
             <HiOutlineX className="text-xl" />
           </button>
@@ -86,11 +86,11 @@ export default function MobileMenu() {
               key={link.title}
               href={link.href}
               aria-current={pathname === link.href || (link.href !== "/" && pathname.startsWith(`${link.href}/`)) ? "page" : undefined}
-              className="mobile-nav-link min-h-11 flex items-center gap-x-2 font-incognito font-semibold text-lg dark:shadow-line-dark shadow-line-light p-6 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-color"
+              className="mobile-nav-link min-h-11 flex items-center gap-x-2 font-incognito font-semibold text-lg shadow-line-dark p-6 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-color"
               onClick={onToggleNav}
             >
               <link.icon
-                className="text-zinc-500 group-hover:dark:text-white group-hover:text-zinc-800 duration-300"
+                className="text-zinc-500 group-hover:text-white duration-300"
                 aria-hidden="true"
               />
               {link.title}

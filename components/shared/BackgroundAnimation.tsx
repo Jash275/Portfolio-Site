@@ -5,15 +5,15 @@ export default function BackgroundAnimation() {
       aria-hidden="true"
     >
       {/* Subtle ambient gradients */}
-      <div className="absolute -top-32 right-0 w-[550px] h-[550px] rounded-full bg-emerald-500/5 dark:bg-emerald-500/10 blur-3xl" />
-      <div className="absolute top-1/2 -left-32 w-[450px] h-[450px] rounded-full bg-teal-500/5 dark:bg-teal-500/5 blur-3xl" />
+      <div className="absolute -top-32 right-0 w-[550px] h-[550px] rounded-full bg-emerald-500/10 blur-3xl" />
+      <div className="absolute top-1/2 -left-32 w-[450px] h-[450px] rounded-full bg-teal-500/5 blur-3xl" />
 
       {/* Recovered original animated geometric mesh */}
       <svg
         viewBox="0 0 1273 906"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="absolute -top-12 right-0 w-[520px] sm:w-[720px] lg:w-[850px] max-w-none h-auto opacity-15 sm:opacity-20 dark:opacity-20 dark:sm:opacity-25 transition-opacity duration-700 pointer-events-none select-none"
+        className="absolute -top-12 right-0 w-[520px] sm:w-[720px] lg:w-[850px] max-w-none h-auto opacity-20 sm:opacity-25 transition-opacity duration-700 pointer-events-none select-none"
       >
         <g>
           <path

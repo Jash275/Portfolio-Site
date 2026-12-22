@@ -21,16 +21,16 @@ export default function Home() {
                 height={88}
                 sizes="88px"
                 alt="Jash Jivani profile"
-                className="profile-photo rounded-2xl h-[72px] w-[72px] sm:h-[88px] sm:w-[88px] shrink-0 object-cover border dark:border-zinc-700/80 border-zinc-200 shadow-sm"
+                className="profile-photo rounded-2xl h-[72px] w-[72px] sm:h-[88px] sm:w-[88px] shrink-0 object-cover border border-zinc-700/80 shadow-sm"
                 priority
               />
             </Slide>
             <Slide trigger="load" delay={0.06}>
               <div>
-                <h1 className="font-incognito font-bold tracking-tight text-3xl sm:text-5xl text-zinc-900 dark:text-white">
+                <h1 className="font-incognito font-bold tracking-tight text-3xl sm:text-5xl text-white">
                   Jash Jivani
                 </h1>
-                <p className="text-xs sm:text-sm font-mono text-zinc-500 dark:text-zinc-400 mt-1">
+                <p className="text-xs sm:text-sm font-mono text-zinc-400 mt-1">
                   IT Undergrad @ DJSCE Mumbai
                 </p>
               </div>
@@ -42,10 +42,10 @@ export default function Home() {
           </Slide>
 
           <Slide trigger="load" delay={0.18}>
-            <p className="text-base dark:text-zinc-300 text-zinc-700 leading-relaxed mb-5">
+            <p className="text-base text-zinc-300 leading-relaxed mb-5">
               I am an Information Technology undergraduate with Honors in DevOps at Dwarkadas J. Sanghvi College of Engineering, working at the intersection of full-stack engineering, IT audit analytics, and Generative AI.
             </p>
-            <p className="text-base dark:text-zinc-400 text-zinc-600 leading-relaxed">
+            <p className="text-base text-zinc-400 leading-relaxed">
               I build production-grade control tests, financial anomaly detection workflows, and automated ETL pipelines. My research paper on hybrid legal summarization and RAG-based question answering was accepted at ISICVA 2026.
             </p>
           </Slide>
@@ -61,7 +61,7 @@ export default function Home() {
               </Link>
               <Link
                 href="/resume"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border dark:border-zinc-700 border-zinc-300 dark:bg-zinc-800/80 bg-zinc-100 px-5 py-2.5 text-sm font-semibold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700/80 transition-colors"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-zinc-700 bg-zinc-800/80 px-5 py-2.5 text-sm font-semibold text-zinc-200 hover:bg-zinc-700/80 transition-colors"
               >
                 <BiFile className="h-4 w-4" />
                 View Resume

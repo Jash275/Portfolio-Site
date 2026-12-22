@@ -1,6 +1,5 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  darkMode: "class",
   content: [
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
@@ -15,10 +14,8 @@ module.exports = {
         "primary-color": "#33E092",
         "secondary-color": "#0CCE6B",
         "primary-bg": "rgba(39, 39, 43, 0.4)",
-        "secondary-bg": "rgba(250, 250, 250, 0.4)",
       },
       boxShadow: {
-        "line-light": "rgba(17, 17, 26, 0.1) 0px 1px 0px",
         "line-dark": "rgb(29, 29, 32) 0px 1px 0px",
       },
     },

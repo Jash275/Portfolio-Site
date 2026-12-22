@@ -21,15 +21,15 @@ export default function Skills() {
       <div className="grid md:grid-cols-2 grid-cols-1 gap-4 sm:gap-6 mb-12">
         {skillGroups.map((group, index) => (
           <Slide key={group.name} delay={(index % 2) * 0.06}>
-            <section className="skill-group dark:bg-zinc-900/80 bg-white border dark:border-zinc-800 border-zinc-200/90 dark:hover:border-zinc-700 hover:border-zinc-300 p-6 rounded-xl shadow-sm transition-all">
-              <h2 className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 mb-4">
+            <section className="skill-group bg-zinc-900/80 border border-zinc-800 hover:border-zinc-700 p-6 rounded-xl shadow-sm transition-all">
+              <h2 className="text-xl font-semibold tracking-tight text-zinc-100 mb-4">
                 {group.name}
               </h2>
               <div className="flex flex-wrap gap-2">
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className="skill-badge dark:bg-zinc-800/80 bg-zinc-100 dark:text-zinc-300 text-zinc-700 border dark:border-zinc-700/60 border-zinc-200 rounded-md px-3 py-1 text-sm font-mono"
+                    className="skill-badge bg-zinc-800/80 text-zinc-300 border border-zinc-700/60 rounded-md px-3 py-1 text-sm font-mono"
                   >
                     {item}
                   </span>
