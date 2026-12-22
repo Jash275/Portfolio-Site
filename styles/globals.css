@@ -19,9 +19,9 @@
 }
 
 @layer base {
-  html{color-scheme:dark;background-color:var(--night);-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+  html{color-scheme:dark;background-color:var(--night);-webkit-text-size-adjust:100%}
   /* Every dialog is modal, so the lock always ends when it closes. */
-  html:has(dialog[open]){overflow:hidden}
+  html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
   ::selection{color:var(--night);background-color:var(--ink)}
   *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
   body{margin:0;background:var(--night);color:var(--ink);font:400 18px/1.5 var(--font-sans);overflow-x:clip;min-height:100dvh;display:flex;flex-direction:column}
@@ -48,7 +48,7 @@
   .top{height:72px;display:flex;align-items:center;gap:28px;position:relative;z-index:2}
   .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;font:700 23px/1 var(--font-display);text-decoration:none}.brand svg{width:30px;height:30px}
   .top>nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.top>nav{display:flex;gap:28px}.top>nav a:hover,.top>nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-  .menu-btn{display:none}
+  .menu-btn{display:none;border-color:var(--ink)}
   .menu{border:0;margin:0 0 0 auto;padding:16px 20px 24px;width:min(340px,100vw);height:100dvh;max-height:none;background:var(--panel);color:var(--ink)}
   .menu nav a{display:flex;align-items:center;gap:14px;min-height:60px;font:700 25px/1 var(--font-display);text-decoration:none;border-bottom:1px solid var(--brick-dark)}
   .pane{width:20px;height:26px;border:3px solid var(--brick);border-radius:3px;background:var(--brick-dark);flex:none}[aria-current] .pane,.on>.pane{background:var(--lamp)}
@@ -57,7 +57,8 @@
   .sky{position:absolute;inset:0;transition:background-color 1.2s}.sky svg{height:100%}.moon{position:absolute;left:50%;bottom:4px;width:60px;transition:opacity 1.2s}
   .dawn .sky{background:var(--dawn)}.dawn .moon,.dawn .star{opacity:0}
   .hero{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:44px;align-items:center}
-  .hero h1{font-size:clamp(40px,4.5vw,62px);line-height:.98;letter-spacing:-.015em;margin-bottom:18px}.hero p{max-width:32em;margin-bottom:14px}.hero .btn:not(.primary){border-color:var(--ink)}
+  .hero h1{font-size:clamp(40px,4.5vw,61px);line-height:.98;letter-spacing:-.015em;margin-bottom:18px}.hero p{max-width:32em;margin-bottom:14px}.hero .btn:not(.primary){border-color:var(--ink)}
+  .hero>:last-child{align-self:end}@media(min-width:900px) and (max-width:1100px){.hero>:first-child{padding-bottom:24px}}
   .roof{height:58px;margin:0 3%;position:relative;border-bottom:14px solid var(--brick-dark)}
   .sign{position:absolute;left:10%;bottom:0;background:var(--brick-dark);padding:2px 16px 0;border-radius:6px 6px 0 0;font:700 21px/1.6 var(--font-display);color:var(--lamp)}
   .tank{position:absolute;right:12%;bottom:0;width:74px;height:40px;background:var(--shaft);border-radius:8px 8px 0 0}
@@ -66,7 +67,7 @@
   .car,.man{height:calc((100% - var(--gap)*(var(--floors) - 1))/var(--floors));transition:transform .45s cubic-bezier(.3,0,.2,1)}
   .car{position:absolute;inset:0 4px auto;background:#4b2436;border:3px solid var(--lamp);border-radius:4px}
   .man{position:absolute;top:var(--gap);left:50%;width:0;height:calc((100% - var(--gap)*(var(--floors) + 1))/var(--floors));z-index:1;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px}
-  .man>div{flex:none;width:58px;transition:transform .32s linear}
+  .man>div{flex:none;width:clamp(40px,4.4vw,58px);transition:transform .32s linear}
   .leg{transform-origin:50% 64%}.walk .leg{animation:step .16s linear infinite alternate}.walk .leg.b{animation-direction:alternate-reverse}@keyframes step{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
   .r{position:relative;text-decoration:none;border:0;padding:0;background:none;color:inherit;cursor:pointer;overflow:hidden;border-radius:2px;display:block;aspect-ratio:480/200}
   .r:nth-of-type(odd){grid-column:1}.r:nth-of-type(even){grid-column:3}.r svg{height:100%}
