@@ -1,58 +1,15 @@
-import Refractor from "react-refractor";
-import js from "refractor/lang/javascript";
-import ts from "refractor/lang/typescript";
-import tsx from "refractor/lang/tsx";
-import jsx from "refractor/lang/jsx";
-import sql from "refractor/lang/sql";
-import bash from "refractor/lang/bash";
-import markdown from "refractor/lang/markdown";
-import css from "refractor/lang/css";
-import scss from "refractor/lang/scss";
-import python from "refractor/lang/python";
-import html from "refractor/lang/markup";
-import yaml from "refractor/lang/yaml";
-import graphql from "refractor/lang/graphql";
-import json from "refractor/lang/json";
-import java from "refractor/lang/java";
-import Clipboard from "./Clipboard";
+import CopyButton from "./CopyButton";
 
-// Supported languages: https://prismjs.com/#supported-languages
-Refractor.registerLanguage(js);
-Refractor.registerLanguage(ts);
-Refractor.registerLanguage(jsx);
-Refractor.registerLanguage(tsx);
-Refractor.registerLanguage(sql);
-Refractor.registerLanguage(bash);
-Refractor.registerLanguage(markdown);
-Refractor.registerLanguage(css);
-Refractor.registerLanguage(scss);
-Refractor.registerLanguage(python);
-Refractor.registerLanguage(html);
-Refractor.registerLanguage(yaml);
-Refractor.registerLanguage(graphql);
-Refractor.registerLanguage(json);
-Refractor.registerLanguage(java);
-
-type codeTypes = {
-  value: {
-    code: string;
-    language: string;
-    filename?: string | null;
-  };
-};
-
-export default function CodeBlock({ value }: codeTypes) {
+export default function CodeBlock({ code }: { code: string }) {
   return (
-    <div className="codeblock-panel my-6">
-      <div className="codeblock-header flex items-center justify-between bg-[#141414] border border-zinc-800 rounded-t-lg px-4 py-3 translate-y-2">
-        {value.filename && <p className="text-sm">{value.filename}</p>}
-        <Clipboard content={value.code} />
+    <div className="mt-6 bg-raised">
+      <div className="flex justify-end px-2 pt-2">
+        <CopyButton text={code} />
       </div>
-      <Refractor
-        language={value.language ?? "jsx"}
-        value={value.code}
-        className="text-sm border-x border-b border-zinc-800 rounded-b-lg tracking-normal"
-      />
+      {/* Focusable, so the keyboard can scroll long lines. */}
+      <pre tabIndex={0} role="region" aria-label="Commands" className="overflow-x-auto p-5 pt-2 font-mono text-small">
+        <code className="font-mono">{code}</code>
+      </pre>
     </div>
   );
 }
