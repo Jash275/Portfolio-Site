@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import ProjectGrid from "@/components/projects/ProjectGrid";
-import PageHeading from "@/components/shared/PageHeading";
+import ProjectCard from "@/components/projects/ProjectCard";
+import { projects } from "@/data/projects";
 
 const title = "Jash Jivani | Projects";
 const description = "Six projects by Jash Jivani in IT audit, regulatory risk, anomaly detection, data quality, manufacturing traceability and loan risk.";
@@ -16,11 +16,11 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <main id="content" className="page">
-      <PageHeading
-        title="Projects"
-        description="Six projects in audit, risk, data quality and manufacturing. Each cover is drawn from that project's own numbers."
-      />
-      <ProjectGrid heading="h2" />
+      <h1 className="mt-7">Projects</h1>
+      <p className="lead mb-10 mt-4">Six rooms, six jobs. Open one to see how it was done.</p>
+      <ul className="cards">
+        {projects.map((project) => <li key={project.slug}><ProjectCard project={project} heading="h2" /></li>)}
+      </ul>
     </main>
   );
 }

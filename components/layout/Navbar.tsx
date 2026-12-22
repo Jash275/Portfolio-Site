@@ -33,8 +33,9 @@ export default function Navbar({ logo }: { logo: React.ReactNode }) {
       </nav>
       <MobileMenu pathname={pathname} links={[{ title: "Home", href: "/" }, ...links]} />
       {/* The menu button needs JavaScript, so without it the plain links are shown at every width. */}
+      {/* Anything marked needs-js is hidden on every page. */}
       <noscript>
-        <style>{"@media(max-width:899px){.top,.top>nav{gap:16px}.top>nav{display:flex}.menu-btn{display:none}}"}</style>
+        <style>{".needs-js{display:none!important}@media(max-width:899px){.top,.top>nav{gap:16px}.top>nav{display:flex}.menu-btn{display:none}}"}</style>
       </noscript>
     </header>
   );

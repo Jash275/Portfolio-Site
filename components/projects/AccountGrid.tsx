@@ -248,9 +248,9 @@ export default function AccountGrid() {
   function startSteering() {
     const element = canvas.current!;
     element.focus({ preventScroll: true });
-    if (window.matchMedia("(max-width: 899px)").matches) {
-      element.scrollIntoView({ behavior: reducedMotion() ? "instant" : "smooth", block: "start" });
-    }
+    // On a wide screen this only scrolls when part of the grid is out of view.
+    const block = window.matchMedia("(max-width: 899px)").matches ? "start" : "nearest";
+    element.scrollIntoView({ behavior: reducedMotion() ? "instant" : "smooth", block });
     grid.current?.steer();
   }
 

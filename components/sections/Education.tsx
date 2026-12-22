@@ -1,21 +1,16 @@
 import { educationData } from "@/data/education";
 import Section from "@/components/shared/Section";
-import Row from "./Row";
+import Entry from "./Entry";
 
 export default function Education() {
   return (
     <Section title="Education">
       <ul>
-        {educationData.map((item, i) => (
-          <Row
-            key={item.id}
-            logo={item.logo}
-            aside={<h3 className={`font-semibold ${i === 0 ? "lead" : ""}`}>{item.institution}</h3>}
-          >
-            <p className={i === 0 ? "lead" : ""}>{item.degree}</p>
-            <p className="mt-1 muted">{item.duration}</p>
-            <p className="mt-1 muted">{item.score}</p>
-          </Row>
+        {educationData.map(({ id, institution, degree, duration, score, logo }) => (
+          <Entry key={id} logo={logo} title={institution} when={duration}>
+            <p>{degree}</p>
+            <p className="muted">{score}</p>
+          </Entry>
         ))}
       </ul>
     </Section>

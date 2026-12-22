@@ -9,3 +9,5 @@ export const rooms: { key: RoomKey; label: string; fact: string; slug: string }[
   { key: "mes", label: "Assembly line", fact: "148 units traced", slug: "automotive-mes-traceability-analytics" },
   { key: "loan", label: "Loan risk", fact: "Gap seen 3 months early", slug: "loan-portfolio-risk-collection-analytics" },
 ];
+
+export const roomOf = (slug: string) => rooms.find((item) => item.slug === slug)!.key;

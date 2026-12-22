@@ -44,7 +44,7 @@ loan:['#5646a3','#332869',()=>
  +rep(4,i=>`<ellipse cx="418" cy="${143-i*9}" rx="21" ry="7" fill="${i%2?'#ffc46b':'#d9983f'}"/>`)]};
 // Rooms for the other pages: library (Research), store (Skills), desk (Resume), vacant (404).
 const key=(x:number,y:number,c:string)=>cr(x,y,6,'none',`stroke="${c}" stroke-width="4"`)+ln(`M${x} ${y+7}V${y+24}M${x} ${y+17}H${x+6}M${x} ${y+23}H${x+6}`,c,3.5);
-const EXTRA:Record<ExtraKey,Room>={
+export const EXTRA:Record<ExtraKey,Room>={
 library:['#7d4a2a','#4a2a17',()=>
   rc(262,40,196,160,'#5b331c',4)+rep(3,i=>rc(270,48+i*50,180,42,'#6d4024',2)+rep(13,j=>rc(275+j*13.300,53+i*50+(j*5+i*3)%4*3,10.500,37-(j*5+i*3)%4*3,['#8f3a37','#ffc46b','#17707a','#fff1df','#22579a','#7a2f5c','#d9983f'][(j*3+i*2)%7],1)))
  +rc(34,148,190,10,K,2)+rc(48,158,9,42,K)+rc(201,158,9,42,K)

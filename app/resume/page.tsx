@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import PageHeading from "@/components/shared/PageHeading";
+import PageHead from "@/components/shared/PageHead";
+import { EXTRA } from "@/lib/art";
 
 const pdf = "/resume/jash-jivani-resume.pdf";
 const title = "Jash Jivani | Resume";
@@ -16,12 +17,13 @@ export const metadata: Metadata = {
 export default function Resume() {
   return (
     <main id="content" className="page">
-      <PageHeading title="Resume" description="One page, PDF." />
-      <div className="flex flex-wrap gap-3">
-        <a href={pdf} target="_blank" rel="noreferrer noopener" className="btn primary">Open resume</a>
-        <a href={pdf} download="Jash_Jivani_Resume.pdf" className="btn">Download resume</a>
-      </div>
-      <div className="mt-10 hidden rounded-[6px] bg-panel p-2 desk:block">
+      <PageHead title="Resume" lead="One page, PDF." room="desk">
+        <div className="row mt-6">
+          <a href={pdf} target="_blank" rel="noreferrer noopener" className="btn primary">Open resume</a>
+          <a href={pdf} download="Jash_Jivani_Resume.pdf" className="btn">Download resume</a>
+        </div>
+      </PageHead>
+      <div className="shot mt-14 hidden desk:block" style={{ "--wall": EXTRA.desk[0] } as React.CSSProperties}>
         <iframe title="Resume of Jash Jivani" src={pdf} loading="lazy" className="block h-[80dvh] min-h-[600px] w-full" />
       </div>
     </main>

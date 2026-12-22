@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Art from "@/components/art/Art";
 import { rooms } from "@/data/rooms";
@@ -20,6 +21,7 @@ function nextJob(job: RoomKey, lights: RoomKey[]): JobKey {
 
 function Job({ job, onChange, close }: { job: RoomKey; onChange: Props["onChange"]; close: () => void }) {
   const [score, setScore] = useState("");
+  const atHome = usePathname() === "/";
   const caseStudy = useRef<HTMLAnchorElement>(null);
   const next = nextJob(job, useLights());
   const { title, rule, note, result, Game } = jobs[job];
@@ -60,7 +62,11 @@ function Job({ job, onChange, close }: { job: RoomKey; onChange: Props["onChange
               <button type="button" className="btn" onClick={() => onChange(next)}>
                 {next === "report" ? "See the shift report" : "Next room"}
               </button>
-              <button type="button" className="btn" onClick={close}>Back to the building</button>
+              {atHome ? (
+                <button type="button" className="btn" onClick={close}>Back to the building</button>
+              ) : (
+                <Link href="/" className="btn" onClick={close}>Back to the building</Link>
+              )}
             </div>
           </>
         ) : (

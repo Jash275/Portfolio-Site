@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PageHeading from "@/components/shared/PageHeading";
+import Art from "@/components/art/Art";
+import PageHead from "@/components/shared/PageHead";
+import { roomOf } from "@/data/rooms";
 import { skillGroups } from "@/data/skills";
+import { room } from "@/lib/art";
 
 const title = "Jash Jivani | Skills";
 const description = "Tools and methods Jash Jivani uses, with links to the projects that show them.";
@@ -17,26 +20,38 @@ export const metadata: Metadata = {
 export default function Skills() {
   return (
     <main id="content" className="page">
-      <PageHeading title="Skills" description="What I use, and the projects where you can see it." />
-      {skillGroups.map(({ name, items, projects, usedIn }) => (
-        <section key={name} className="grid gap-x-5 gap-y-4 border-t border-brick-dark py-8 last:border-b desk:grid-cols-12">
-          <h2 className="desk:col-span-4">{name}</h2>
-          <div className="desk:col-span-8">
-            <p className="max-w-[34em]">{items.join(", ")}.</p>
-            {usedIn && <p className="mt-3 muted">Used in: {usedIn}</p>}
-            {projects && (
-              <div className="mt-1 flex flex-wrap items-center gap-x-5 muted">
-                <span>Used in:</span>
-                {projects.map((project) => (
-                  <Link key={project.slug} href={`/projects/${project.slug}`} className="inline-flex min-h-[44px] items-center">
-                    {project.name}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-      ))}
+      <PageHead title="Skills" lead="What I use, and the projects where you can see it." room="store" />
+      <div className="mt-14">
+        {skillGroups.map(({ name, items, projects, usedIn, link }) => (
+          <section key={name} className="skill">
+            <h2 className="!text-[25px]">{name}</h2>
+            <div>
+              <p className="measure">{items.join(", ")}.</p>
+              {usedIn && <p className="muted mt-3">Used in: {usedIn}</p>}
+              {link && (
+                <a href={link.url} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-[44px] items-center">
+                  {link.name}
+                </a>
+              )}
+              {projects && (
+                <>
+                  <p className="muted mt-3">Used in:</p>
+                  <ul className="used !mt-2">
+                    {projects.map((project) => (
+                      <li key={project.slug}>
+                        <Link href={`/projects/${project.slug}`}>
+                          <Art svg={room(roomOf(project.slug), false)} />
+                          <span>{project.name}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          </section>
+        ))}
+      </div>
     </main>
   );
 }

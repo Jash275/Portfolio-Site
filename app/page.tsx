@@ -1,46 +1,73 @@
 import Image from "next/image";
+import Link from "next/link";
+import Room from "@/components/art/Room";
 import Building from "@/components/night/Building";
-import ProjectGrid from "@/components/projects/ProjectGrid";
 import Education from "@/components/sections/Education";
 import Job from "@/components/sections/Job";
 import Section from "@/components/shared/Section";
 import Social from "@/components/shared/Social";
+import { projects } from "@/data/projects";
+import { rooms } from "@/data/rooms";
+import { ROOMS } from "@/lib/art";
 
 export default function Home() {
   return (
     <main id="content">
       <Building />
       <div className="page">
-      <Section title="Projects">
-        <ProjectGrid />
-      </Section>
+        <Section title="The six projects">
+          <ul className="board">
+            {rooms.map(({ key, slug }) => {
+              const project = projects.find((item) => item.slug === slug)!;
+              return (
+                <li key={key}>
+                  <Link href={`/projects/${slug}`}>
+                    <span className="lit-pane" style={{ "--wall": ROOMS[key][0] } as React.CSSProperties} />
+                    <h3>{project.name}</h3>
+                    <p>{project.summary}</p>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </Section>
 
-      <Section title="Research">
-        <p className="max-w-[34em]">
-          I co-authored a paper on hybrid legal summarization and retrieval-augmented question answering. It was accepted at ISICVA 2026.
-        </p>
-      </Section>
-
-      <Job />
-      <Education />
-
-      <Section title="About">
-        <div className="flex flex-col gap-6 desk:flex-row desk:gap-10">
-          <Image
-            src="/images/profile.webp"
-            alt="Jash Jivani"
-            width={200}
-            height={200}
-            className="h-[120px] w-[120px] shrink-0 rounded-[6px] object-cover desk:h-[200px] desk:w-[200px]"
-          />
+        <section className="section split">
+          <Room name="library" />
           <div>
-            <p className="max-w-[34em]">
-              I&apos;m studying for a B.Tech in Information Technology with Honors in DevOps, graduating in 2027. My GPA is 8.99 out of 10. I&apos;m open to internships, research and technical roles.
+            <h2>Research</h2>
+            <p className="measure mt-5">
+              I co-authored a paper on hybrid legal summarization and retrieval-augmented question answering. It was accepted at ISICVA 2026.
             </p>
-            <Social className="mt-4" />
+            <a
+              href="https://github.com/Jash275/legal-AI-summariser-and-citation"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="mt-2 inline-flex min-h-[44px] items-center"
+            >
+              See the related code
+            </a>
           </div>
-        </div>
-      </Section>
+        </section>
+
+        <Job />
+        <Education />
+
+        <Section title="About">
+          <div className="about">
+            <div className="badge">
+              <Image src="/images/profile.webp" alt="Jash Jivani" width={200} height={200} />
+              <b>Jash Jivani</b>
+              <span>IT, DJSCE Mumbai</span>
+            </div>
+            <div>
+              <p className="measure">
+                I&apos;m studying for a B.Tech in Information Technology with Honors in DevOps, graduating in 2027. My GPA is 8.99 out of 10. I&apos;m open to internships, research and technical roles.
+              </p>
+              <Social className="mt-4" />
+            </div>
+          </div>
+        </Section>
       </div>
     </main>
   );
