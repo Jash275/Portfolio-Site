@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Img from "@/components/shared/Img";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -70,7 +70,7 @@ export default async function Project({ params }: Props) {
       ) : (
         <Section title="The data" split>
           <figure>
-            <div className="chart"><ProjectShape slug={project.slug} color={project.chartColor} /></div>
+            <div className="chart"><ProjectShape slug={project.slug} color={project.chartColor!} /></div>
             <figcaption>{project.coverCaption}</figcaption>
           </figure>
         </Section>
@@ -82,7 +82,7 @@ export default async function Project({ params }: Props) {
             {project.gallery.map(({ src, alt, width, height }, i) => (
               <figure key={src}>
                 <a href={src} target="_blank" className="shot">
-                  <Image
+                  <Img
                     src={src}
                     alt={`${alt}, open full size`}
                     width={width}

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Img from "@/components/shared/Img";
 import Link from "next/link";
 import Room from "@/components/art/Room";
 import Building from "@/components/night/Building";
@@ -56,7 +56,7 @@ export default function Home() {
         <Section title="About">
           <div className="about">
             <div className="badge">
-              <Image src="/images/profile.webp" alt="Jash Jivani" width={200} height={200} />
+              <Img src="/images/profile.webp" alt="Jash Jivani" width={200} height={200} />
               <b>Jash Jivani</b>
               <span>IT, DJSCE Mumbai</span>
             </div>

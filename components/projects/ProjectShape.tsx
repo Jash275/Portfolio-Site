@@ -1,4 +1,3 @@
-import { AUDIT_FLAGS } from "@/data/auditFlags";
 import { SCORE_GAP } from "@/data/scoreGap";
 
 const CELL = 12;
@@ -22,10 +21,6 @@ function Squares({ columns, rows, marked }: { columns: number; rows: number; mar
 const FINDINGS = [81, 77, 61, 42, 29, 28, 23, 21, 7, 6, 3, 3, 3, 2];
 
 const shapes: Record<string, { width: number; drawing: React.ReactNode }> = {
-  "it-audit-user-access-control-analysis": {
-    width: 480,
-    drawing: <Squares columns={40} rows={15} marked={(i) => AUDIT_FLAGS[i] !== "0"} />,
-  },
   "regulatory-risk-audit-analytics": {
     width: 336,
     drawing: FINDINGS.map((value, i) => (
@@ -61,7 +56,8 @@ const shapes: Record<string, { width: number; drawing: React.ReactNode }> = {
   },
 };
 
-export default function ProjectShape({ slug, color, className }: { slug: string; color: string; className?: string }) {
+/** A chart drawn from the numbers of one project. The IT audit shows the account grid instead. */
+export default function ProjectShape({ slug, color }: { slug: string; color: string }) {
   const { width, drawing } = shapes[slug];
   return (
     <svg
@@ -69,7 +65,6 @@ export default function ProjectShape({ slug, color, className }: { slug: string;
       preserveAspectRatio="xMinYMid meet"
       fill="currentColor"
       style={{ color }}
-      className={className}
       aria-hidden="true"
     >
       {drawing}

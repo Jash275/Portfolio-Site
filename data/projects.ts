@@ -1,6 +1,6 @@
 export type ProjectSection = { title: string; paragraphs?: string[]; bullets?: string[]; code?: string };
 export type PortfolioProject = {
-  name: string; slug: string; summary: string; coverCaption: string; chartColor: string; description: string; tags: string[]; repository: string;
+  name: string; slug: string; summary: string; coverCaption?: string; chartColor?: string; description: string; tags: string[]; repository: string;
   highlights: string[]; sections: ProjectSection[];
   gallery?: { src: string; alt: string; width: number; height: number }[]; structure?: string[];
 };
@@ -10,8 +10,6 @@ export const projects: PortfolioProject[] = [
     name: "IT Audit: User Access Control Analysis",
     slug: "it-audit-user-access-control-analysis",
     summary: "Tested all 2,398 accounts and found 1,065 exceptions, 44.4%.",
-    coverCaption: "The first 600 of 2,398 accounts. Bright squares are exceptions.",
-    chartColor: "#ff6b57",
     description: "Full-population access-control testing across 2,398 accounts identified 1,065 exceptions (44.4%) across provisioning, deprovisioning, inactive accounts and privileged access.",
     tags: ["Power BI", "DAX", "Excel", "Risk Matrix"],
     repository: "https://github.com/Jash275/IT-Audit-User-Access-Control-Analysis",

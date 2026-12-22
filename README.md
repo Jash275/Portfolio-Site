@@ -15,11 +15,13 @@ Open http://localhost:3000 (or the port printed by Next.js). To lint and create 
 
 - `app/`: Next.js routes, metadata, robots, and sitemap
 - `components/layout/`: navbar, mobile menu, and footer
-- `components/home/`: the account grid on the home page
-- `components/projects/`: project cards and the drawings made from each project's data
+- `components/night/`: the building on the home page, the lift and inspector, the six games and the shift report
+- `components/art/`: small components that place the drawings from `lib/art.ts`
+- `components/projects/`: project cards, the charts made from each project's data, and the account grid of the IT audit
 - `components/sections/`: education and work experience sections
-- `components/shared/`: headings, sections, code block, social links, and the 404 page
-- `data/`: typed education, experience, project, skill, and social content, plus the audit results shown in the account grid
+- `components/shared/`: page heads, sections, code block, social links, and the 404 page
+- `lib/`: the artwork as SVG strings, and the saved lights (`localStorage`, key `night-shift`)
+- `data/`: typed education, experience, project, skill, and social content, the six rooms, and the numbers used in the account grid and charts
 - `styles/`: global styles and the local code font
 - `public/images/`, `public/icons/`, `public/resume/`: served images, icons, and the resume PDF
 
@@ -30,7 +32,10 @@ Open http://localhost:3000 (or the port printed by Next.js). To lint and create 
 - Projects and project detail copy: `data/projects.ts`
 - Skills: `data/skills.ts`
 - Social links: `data/social.ts`
-- Home page introduction: `app/page.tsx`
-- Colours: the variables at the top of `styles/globals.css`
+- Home page introduction: `components/night/Shift.tsx`
+- Room names and their results: `data/rooms.ts`
+- Game titles, rules and result sentences: `components/night/games/jobs.ts`
+- Colours: the variables at the top of `styles/globals.css`; each room has its own wall and floor colour in `lib/art.ts`
+- Icons: `ICON` and `ICON_FULL` in `lib/art.ts` are the source of the files in `public/icons/`
 
 Keep the root `LICENSE` and `THIRD_PARTY_ICONS.md` notices with distributions.
