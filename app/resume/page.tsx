@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { BiSolidDownload, BiLinkExternal } from "react-icons/bi";
 import PageHeading from "@/components/shared/PageHeading";
 import Social from "@/components/shared/Social";
-import { Slide } from "@/components/shared/Slide";
 
 export const metadata: Metadata = {
   title: "Jash Jivani | Resume",
@@ -14,9 +13,9 @@ export const metadata: Metadata = {
 
 export default function Resume() {
   return (
-    <main className="max-w-7xl mx-auto md:px-16 px-4 sm:px-6">
+    <main id="content" className="max-w-7xl mx-auto md:px-16 px-4 sm:px-6">
       <PageHeading title="Resume" description="View or download my resume." />
-      <Slide trigger="load" delay={0.1}>
+      <div>
         <div className="flex flex-col sm:flex-row flex-wrap gap-3 mb-6">
           <a
             href="/resume/jash-jivani-resume.pdf"
@@ -59,7 +58,7 @@ export default function Resume() {
             className="w-full h-[75dvh] min-h-[500px]"
           />
         </div>
-      </Slide>
+      </div>
       <section className="resume-contact mt-20">
         <h2 className="font-incognito text-3xl mb-4 font-bold tracking-tight text-white">
           Get in touch

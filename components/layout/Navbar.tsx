@@ -1,57 +1,43 @@
 "use client";
-import { usePathname } from "next/navigation";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import MobileMenu from "./MobileMenu";
-import Logo from "../shared/Logo";
+
+const links = [
+  { title: "Projects", href: "/projects" },
+  { title: "Skills", href: "/skills" },
+  { title: "Resume", href: "/resume" },
+];
 
 export default function Navbar() {
   const pathname = usePathname();
-  const data = [
-    {
-      title: "About",
-      href: "/",
-    },
-    {
-      title: "Projects",
-      href: "/projects",
-    },
-    {
-      title: "Skills",
-      href: "/skills",
-    },
-    {
-      title: "Resume",
-      href: "/resume",
-    },
-  ];
 
   return (
-      <header className="site-header text-sm py-4 md:py-6 md:px-16 px-4 sm:px-6 border-b border-zinc-800 z-30 md:mb-20 mb-8">
-        <div className="max-w-6xl mx-auto flex items-center justify-between">
-          <Link href="/">
-            <Logo className="h-[35px] w-[35px] text-primary-color" />
-          </Link>
-
-          <nav className="md:block hidden">
-            <ul className="flex items-center gap-x-8">
-              {data.map((link, id) => (
-                <li key={id}>
-                  <Link
-                    href={link.href}
-                    aria-current={pathname === link.href || (link.href !== "/" && pathname.startsWith(`${link.href}/`)) ? "page" : undefined}
-                    className={`light-active-nav min-h-11 flex items-center font-incognito text-white hover:text-primary-color duration-300 text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-color`}
-                  >
-                    {link.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="flex min-h-[40px] min-w-[40px] items-center justify-end gap-x-4">
-            <MobileMenu />
-          </div>
-        </div>
-      </header>
+    <header className="page flex h-[72px] items-center justify-between gap-6">
+      <Link href="/" className="inline-flex min-h-[44px] items-center text-[19px] font-semibold">
+        Jash Jivani
+      </Link>
+      <nav aria-label="Main" className="site-nav hidden desk:block">
+        <ul className="flex gap-8">
+          {links.map(({ title, href }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined}
+                className="inline-flex min-h-[44px] items-center decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline"
+              >
+                {title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <MobileMenu pathname={pathname} links={[{ title: "Home", href: "/" }, ...links]} />
+      {/* The menu button needs JavaScript, so without it the plain links are shown at every width. */}
+      <noscript>
+        <style>{".site-nav{display:block}.menu-button{display:none}.site-nav ul{gap:16px}"}</style>
+      </noscript>
+    </header>
   );
 }

@@ -6,15 +6,14 @@ import Social from "@/components/shared/Social";
 import TypingRole from "@/components/shared/TypingRole";
 import Job from "@/components/sections/Job";
 import Education from "@/components/sections/Education";
-import { Slide } from "@/components/shared/Slide";
 
 export default function Home() {
   return (
-    <main className="max-w-7xl mx-auto md:px-16 px-4 sm:px-6 lg:mt-20 mt-8 sm:mt-12">
+    <main id="content" className="max-w-7xl mx-auto md:px-16 px-4 sm:px-6 lg:mt-20 mt-8 sm:mt-12">
       <section className="flex xl:flex-row flex-col xl:items-center items-start xl:justify-between justify-between gap-10 sm:gap-12 mb-16 sm:mb-20">
         <div className="lg:max-w-2xl max-w-2xl min-w-0 w-full">
           <div className="flex items-center gap-x-4 sm:gap-x-5 mb-5">
-            <Slide trigger="load">
+            <div>
               <Image
                 src="/images/profile.webp"
                 width={88}
@@ -24,8 +23,8 @@ export default function Home() {
                 className="profile-photo rounded-2xl h-[72px] w-[72px] sm:h-[88px] sm:w-[88px] shrink-0 object-cover border border-zinc-700/80 shadow-sm"
                 priority
               />
-            </Slide>
-            <Slide trigger="load" delay={0.06}>
+            </div>
+            <div>
               <div>
                 <h1 className="font-incognito font-bold tracking-tight text-3xl sm:text-5xl text-white">
                   Jash Jivani
@@ -34,23 +33,23 @@ export default function Home() {
                   IT Undergrad @ DJSCE Mumbai
                 </p>
               </div>
-            </Slide>
+            </div>
           </div>
 
-          <Slide trigger="load" delay={0.12}>
+          <div>
             <TypingRole />
-          </Slide>
+          </div>
 
-          <Slide trigger="load" delay={0.18}>
+          <div>
             <p className="text-base text-zinc-300 leading-relaxed mb-5">
               I am an Information Technology undergraduate with Honors in DevOps at Dwarkadas J. Sanghvi College of Engineering, working at the intersection of full-stack engineering, IT audit analytics, and Generative AI.
             </p>
             <p className="text-base text-zinc-400 leading-relaxed">
               I build production-grade control tests, financial anomaly detection workflows, and automated ETL pipelines. My research paper on hybrid legal summarization and RAG-based question answering was accepted at ISICVA 2026.
             </p>
-          </Slide>
+          </div>
 
-          <Slide trigger="load" delay={0.22}>
+          <div>
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 mt-8">
               <Link
                 href="/projects"
@@ -67,18 +66,18 @@ export default function Home() {
                 View Resume
               </Link>
             </div>
-          </Slide>
+          </div>
 
-          <Slide trigger="load" delay={0.26}>
+          <div>
             <Social />
-          </Slide>
+          </div>
         </div>
 
         {/* High-signal featured ISICVA'26 publication card */}
         <div className="w-full xl:max-w-[420px] max-w-xl min-w-0 xl:self-center">
-          <Slide trigger="load" delay={0.1}>
+          <div>
             <HeroSvg />
-          </Slide>
+          </div>
         </div>
       </section>
 

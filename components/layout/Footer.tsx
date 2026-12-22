@@ -1,52 +1,17 @@
-import Image from "next/image";
+import Social from "@/components/shared/Social";
 
 export default function Footer() {
   return (
-    <footer className="site-footer border-t border-zinc-800 mt-24 md:mt-36 lg:min-h-[220px] min-h-full relative">
-      <div className="max-w-7xl mx-auto flex lg:flex-row flex-col items-center lg:justify-between justify-center gap-y-4 md:px-16 px-4 sm:px-6 py-12 md:py-16">
-        <div className="flex md:flex-row flex-col items-center gap-x-2">
-          <h3 className="font-inter">Built with:</h3>
-          <ul className="flex items-center gap-x-2 text-sm text-zinc-600 md:mt-0 mt-3">
-            <li>
-              <a
-                href="https://nextjs.org"
-                rel="noreferrer noopener"
-                target="_blank"
-                className="footer-link flex items-center gap-x-2 text-white hover:underline"
-              >
-                <Image
-                  src="/icons/nextjs.svg"
-                  width={20}
-                  height={20}
-                  alt="nextjs logo"
-                />{" "}
-                Next.js
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://vercel.com"
-                rel="noreferrer noopener"
-                target="_blank"
-                className="footer-link flex items-center gap-x-2 text-white hover:underline"
-              >
-                <Image
-                  src="/icons/vercel.svg"
-                  width={20}
-                  height={20}
-                  alt="vercel logo"
-                />{" "}
-                Vercel
-              </a>
-            </li>
-          </ul>
+    <footer className="page mt-[72px] desk:mt-28">
+      <div className="border-t border-rule py-12">
+        <div className="flex flex-col gap-x-12 gap-y-4 desk:flex-row desk:items-center desk:justify-between">
+          <p className="max-w-[34em]">
+            Have a role or project in mind? Email me at{" "}
+            <a href="mailto:jashjivani999@gmail.com" className="link">jashjivani999@gmail.com</a>.
+          </p>
+          <Social names={["GitHub", "LinkedIn"]} />
         </div>
-
-        <div className="flex flex-col lg:items-end items-center lg:text-start text-center">
-          <small className="text-zinc-500">
-            &copy; {new Date().getFullYear()} Jash Jivani
-          </small>
-        </div>
+        <p className="mt-6 text-small text-muted">&copy; {new Date().getFullYear()} Jash Jivani</p>
       </div>
     </footer>
   );

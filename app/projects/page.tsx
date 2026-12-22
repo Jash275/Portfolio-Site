@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { projects } from "@/data/projects";
-import { Slide } from "@/components/shared/Slide";
 import PageHeading from "@/components/shared/PageHeading";
 import ProjectIcon from "@/components/shared/ProjectIcon";
 
@@ -15,11 +14,11 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <main className="max-w-7xl mx-auto md:px-16 px-4 sm:px-6">
+    <main id="content" className="max-w-7xl mx-auto md:px-16 px-4 sm:px-6">
       <PageHeading title="Projects" description="Selected projects across audit analytics, Generative AI, data quality and software engineering." />
       <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 mb-12">
         {projects.map((project, index) => (
-          <Slide key={project.slug} delay={(index % 3) * 0.06}>
+          <div key={project.slug}>
             <Link
               href={`/projects/${project.slug}`}
               className="project-card min-w-0 w-full h-full flex flex-col justify-between bg-zinc-900/80 border border-zinc-800 hover:border-emerald-600/60 p-5 rounded-xl transition-all shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500"
@@ -56,7 +55,7 @@ export default function ProjectsPage() {
                 )}
               </div>
             </Link>
-          </Slide>
+          </div>
         ))}
       </section>
     </main>

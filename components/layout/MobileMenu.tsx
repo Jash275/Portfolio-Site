@@ -1,103 +1,61 @@
 "use client";
+
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { RxHamburgerMenu } from "react-icons/rx";
-import {
-  HiBeaker,
-  HiBookmarkAlt,
-  HiOutlineX,
-  HiUser,
-} from "react-icons/hi";
-import Logo from "../shared/Logo";
+import { useEffect, useRef } from "react";
+import Social from "@/components/shared/Social";
 
-export default function MobileMenu() {
-  const [navShow, setNavShow] = useState(false);
-  const pathname = usePathname();
-  const data = [
-    {
-      title: "About",
-      href: "/",
-      icon: HiUser,
-    },
-    {
-      title: "Projects",
-      href: "/projects",
-      icon: HiBeaker,
-    },
-    {
-      title: "Skills",
-      href: "/skills",
-      icon: HiBookmarkAlt,
-    },
-    {
-      title: "Resume",
-      href: "/resume",
-      icon: HiBookmarkAlt,
-    },
-  ];
+type Props = { pathname: string; links: { title: string; href: string }[] };
 
-  const onToggleNav = () => {
-    setNavShow((status) => {
-      if (status) {
-        document.body.style.overflow = "auto";
-      } else {
-        document.body.style.overflow = "hidden";
-      }
-      return !status;
-    });
-  };
+export default function MobileMenu({ pathname, links }: Props) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const close = () => dialog.current?.close();
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 900px)");
+    desktop.addEventListener("change", close);
+    return () => desktop.removeEventListener("change", close);
+  }, []);
 
   return (
     <>
       <button
-        aria-label="Toggle Menu"
-        aria-expanded={navShow}
         type="button"
-        onClick={onToggleNav}
-        className="mobile-menu-toggle md:hidden min-h-11 min-w-11 grid place-items-center bg-primary-bg border border-zinc-800 rounded-md p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-color"
+        aria-haspopup="dialog"
+        onClick={() => dialog.current?.showModal()}
+        className="menu-button btn btn-secondary desk:hidden"
       >
-        <RxHamburgerMenu className="text-xl" />
+        Menu
       </button>
-      <div
-        aria-hidden={!navShow}
-        className={`mobile-menu-panel md:hidden fixed left-0 top-0 z-10 h-[100dvh] w-full transform bg-zinc-900 ${
-          navShow ? "mobile-menu-open" : "mobile-menu-closed"
-        }`}
+      <dialog
+        ref={dialog}
+        aria-label="Menu"
+        className="m-0 h-[100dvh] max-h-none w-full max-w-none overflow-y-auto bg-raised p-0 text-ink"
       >
-        <div className="flex items-center justify-between mt-6 px-8">
-          <Link href="/" onClick={onToggleNav}>
-            <Logo className="h-[35px] w-[35px] text-primary-color" />
-          </Link>
-
-          <button
-            aria-label="Close Menu"
-            aria-expanded={navShow}
-            type="button"
-            onClick={onToggleNav}
-            className="mobile-menu-toggle md:hidden min-h-11 min-w-11 grid place-items-center bg-primary-bg border border-zinc-800 rounded-full p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-color"
-          >
-            <HiOutlineX className="text-xl" />
-          </button>
+        <div className="page pb-12">
+          <div className="flex h-[72px] items-center justify-end">
+            <button type="button" onClick={close} className="btn btn-secondary">
+              Close
+            </button>
+          </div>
+          <nav aria-label="Menu">
+            <ul className="mt-6 border-t border-rule">
+              {links.map(({ title, href }) => (
+                <li key={href} className="border-b border-rule">
+                  <Link
+                    href={href}
+                    onClick={close}
+                    aria-current={pathname === href || (href !== "/" && pathname.startsWith(`${href}/`)) ? "page" : undefined}
+                    className="flex h-16 items-center text-[32px] font-semibold tracking-[-0.015em] decoration-2 underline-offset-[6px] aria-[current=page]:underline"
+                  >
+                    {title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <Social className="mt-6" />
         </div>
-        <nav className="flex flex-col mt-6">
-          {data.map((link) => (
-            <Link
-              key={link.title}
-              href={link.href}
-              aria-current={pathname === link.href || (link.href !== "/" && pathname.startsWith(`${link.href}/`)) ? "page" : undefined}
-              className="mobile-nav-link min-h-11 flex items-center gap-x-2 font-incognito font-semibold text-lg shadow-line-dark p-6 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-color"
-              onClick={onToggleNav}
-            >
-              <link.icon
-                className="text-zinc-500 group-hover:text-white duration-300"
-                aria-hidden="true"
-              />
-              {link.title}
-            </Link>
-          ))}
-        </nav>
-      </div>
+      </dialog>
     </>
   );
 }

@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import NotFoundComponent from "@/components/shared/NotFound";
 
 export const metadata: Metadata = {
@@ -6,10 +6,5 @@ export const metadata: Metadata = {
 };
 
 export default function NotFound() {
-  return (
-    <NotFoundComponent
-      title="Error 404!"
-      description="This page does not exist. Return to the portfolio home page."
-    />
-  );
+  return <NotFoundComponent />;
 }

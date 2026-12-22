@@ -1,22 +1,16 @@
 import { socialLinks } from "@/data/social";
 
-export default function Social() {
+export default function Social({ names, className = "" }: { names?: string[]; className?: string }) {
   return (
-    <ul className="flex items-center flex-wrap gap-x-5 gap-y-4 my-10">
-      {socialLinks.map((value) => (
-        <li key={value.id}>
+    <ul className={`flex flex-wrap gap-x-6 ${className}`}>
+      {socialLinks.filter(({ name }) => !names || names.includes(name)).map(({ name, url }) => (
+        <li key={name}>
           <a
-            href={value.url}
-            target={value.url.startsWith("mailto:") ? undefined : "_blank"}
-            rel="noreferrer noopener"
-            className="social-link min-h-11 flex items-center border-b border-b-zinc-800 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-color"
+            href={url}
+            {...(url.startsWith("mailto:") ? {} : { target: "_blank", rel: "noreferrer noopener" })}
+            className="link inline-flex min-h-[44px] min-w-[44px] items-center"
           >
-            <value.icon
-              className="flex-shrink-0 h-5 w-5 text-zinc-500 group-hover:text-white duration-300"
-              aria-hidden="true"
-            />{" "}
-            &nbsp;
-            {value.name}
+            {name}
           </a>
         </li>
       ))}

@@ -1,22 +1,26 @@
-import { LuHelpCircle } from "react-icons/lu";
+import Link from "next/link";
 
-type props = {
-  title: string;
-  description: string;
-};
-
-export default function NotFoundComponent({ title, description }: props) {
+export default function NotFoundComponent() {
   return (
-    <main className="min-h-[60vh] max-w-7xl mx-auto md:px-16 px-6">
-      <header className="max-w-4xl">
-        <LuHelpCircle className="h-16 w-16 text-primary-color" aria-hidden="true" />
-        <h1 className="font-incognito font-black tracking-tight sm:text-6xl text-3xl lg:leading-[3.7rem] leading-tight mt-6 mb-3">
-          {title}
-        </h1>
-        <p className="max-w-2xl text-base text-zinc-400 leading-relaxed">
-          {description}
-        </p>
-      </header>
+    <main id="content" className="page pt-6 desk:pt-10">
+      <svg viewBox="0 0 284 92" className="w-full max-w-[285px]" aria-hidden="true">
+        {Array.from({ length: 48 }, (_, i) => (
+          <rect
+            key={i}
+            x={(i % 12) * 24}
+            y={Math.floor(i / 12) * 24}
+            width="20"
+            height="20"
+            className={i === 31 ? "fill-coral" : "fill-rule"}
+          />
+        ))}
+      </svg>
+      <h1 className="mt-10 text-page">This page isn&apos;t here.</h1>
+      <p className="mt-5 text-lead">The address may be old or mistyped.</p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link href="/" className="btn btn-primary">Go to home</Link>
+        <Link href="/projects" className="btn btn-secondary">See projects</Link>
+      </div>
     </main>
   );
 }

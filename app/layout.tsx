@@ -1,17 +1,14 @@
 import "@/styles/globals.css";
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
-import { incognito } from "@/styles/fonts/font";
+import { Familjen_Grotesk } from "next/font/google";
 import { gitlabmono } from "@/styles/fonts/font";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { Providers } from "@/components/layout/Providers";
-import BackgroundAnimation from "@/components/shared/BackgroundAnimation";
 
-const inter = Inter({
+const sans = Familjen_Grotesk({
   subsets: ["latin"],
   display: "swap",
-  variable: "--inter",
+  variable: "--font-sans",
 });
 
 const description = "Portfolio of Jash Jivani, an Information Technology undergraduate at DJSCE, Mumbai, working across audit analytics, Generative AI and full-stack development.";
@@ -42,7 +39,7 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest?v=2",
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#18181b" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#10271e" };
 
 export default function RootLayout({
   children,
@@ -50,20 +47,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body
-        className={`${incognito.variable} ${inter.className} ${gitlabmono.variable} bg-zinc-900 text-white`}
-      >
-        <Providers>
-          <BackgroundAnimation />
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([
-            { "@context": "https://schema.org", "@type": "Person", name: "Jash Jivani", url: "https://jashjivani.dev", image: "https://jashjivani.dev/opengraph-image.png", sameAs: ["https://github.com/Jash275", "https://www.linkedin.com/in/jash-jivani-b7b3432b0/"] },
-            { "@context": "https://schema.org", "@type": "WebSite", name: "Jash Jivani", url: "https://jashjivani.dev" }
-          ]) }} />
-          <Navbar />
-          {children}
-          <Footer />
-        </Providers>
+    <html lang="en" className={`${sans.variable} ${gitlabmono.variable}`}>
+      <body className="bg-ground font-sans text-body text-ink">
+        <a href="#content" className="skip-link btn btn-primary">Skip to content</a>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([
+          { "@context": "https://schema.org", "@type": "Person", name: "Jash Jivani", url: "https://jashjivani.dev", image: "https://jashjivani.dev/opengraph-image.png", sameAs: ["https://github.com/Jash275", "https://www.linkedin.com/in/jash-jivani-b7b3432b0/"] },
+          { "@context": "https://schema.org", "@type": "WebSite", name: "Jash Jivani", url: "https://jashjivani.dev" }
+        ]) }} />
+        <Navbar />
+        {children}
+        <Footer />
       </body>
     </html>
   );
