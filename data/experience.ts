@@ -6,7 +6,7 @@ export interface ExperienceType {
   duration: string;
   logo: string;
   bullets: string[];
-  isWhiteBgLogo?: boolean;
+  darkLogoTile?: boolean;
 }
 
 export const experienceData: ExperienceType[] = [
@@ -17,11 +17,9 @@ export const experienceData: ExperienceType[] = [
     workplaceType: "Hybrid",
     duration: "May 2026 – June 2026",
     logo: "/images/logos/color-papers-india.webp",
-    isWhiteBgLogo: true,
     bullets: [
-      "Analyzed sales and customer data using SQL and Excel to identify trends and support data-driven business decisions.",
-      "Built Power BI dashboards to visualize key sales and customer metrics for clearer reporting.",
-      "Translated business requirements into structured analysis and reports, presenting actionable insights to management.",
+      "Analyzed sales and customer data using SQL and Excel to identify trends and support business decisions.",
+      "Developed Power BI dashboards for key sales and customer metrics, and presented insights to management.",
     ],
   },
   {
@@ -31,6 +29,7 @@ export const experienceData: ExperienceType[] = [
     workplaceType: "Mumbai, India",
     duration: "2025",
     logo: "/images/logos/djsce-trinity.webp",
+    darkLogoTile: true,
     bullets: [
       "Led volunteer teams across security, operations, and event management for the college's annual festivals, handling task allocation and on-ground execution.",
       "Coordinated with multiple teams and resolved operational issues during live events.",

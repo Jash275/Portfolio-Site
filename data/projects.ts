@@ -1,6 +1,6 @@
 export type ProjectSection = { title: string; paragraphs?: string[]; bullets?: string[]; code?: string; language?: string; filename?: string };
 export type PortfolioProject = {
-  name: string; slug: string; description: string; tags: string[]; repository: string;
+  name: string; slug: string; summary: string; coverCaption: string; colors: { field: string; shape: string }; description: string; tags: string[]; repository: string;
   highlights: string[]; icon: string; category: string; sections: ProjectSection[];
   gallery?: { src: string; alt: string }[]; demo?: string; structure?: string[];
 };
@@ -9,6 +9,9 @@ export const projects: PortfolioProject[] = [
   {
     name: "IT Audit: User Access Control Analysis",
     slug: "it-audit-user-access-control-analysis",
+    summary: "Tested all 2,398 accounts and found 1,065 exceptions, 44.4%.",
+    coverCaption: "The first 600 of 2,398 accounts. Bright squares are exceptions.",
+    colors: { field: "#1b3b2d", shape: "#ff8068" },
     description: "Full-population access-control testing across 2,398 accounts identified 1,065 exceptions (44.4%) across provisioning, deprovisioning, inactive accounts and privileged access.",
     tags: ["Power BI", "DAX", "Excel", "Risk Matrix"],
     repository: "https://github.com/Jash275/IT-Audit-User-Access-Control-Analysis",
@@ -30,6 +33,9 @@ export const projects: PortfolioProject[] = [
   {
     name: "Regulatory Risk Audit Analytics",
     slug: "regulatory-risk-audit-analytics",
+    summary: "SQL control tests on synthetic banking data, sorted into 14 rated findings.",
+    coverCaption: "Exceptions per finding, from 81 to 2. The three bright bars are rated high risk.",
+    colors: { field: "#3b1a38", shape: "#f3a9d6" },
     description: "SQL control tests on simulated banking data cover capital and RWA, ICAAP, ILAAP liquidity, and IFRS 9 staging and ECL using full populations rather than samples.",
     tags: ["SQL", "Python", "Pandas", "NumPy", "IFRS 9"],
     repository: "https://github.com/Jash275/Regulatory-Risk-Audit-Analytics",
@@ -49,6 +55,9 @@ export const projects: PortfolioProject[] = [
   {
     name: "Financial Anomaly Detection & Audit Dashboard",
     slug: "financial-anomaly-detection-audit-dashboard",
+    summary: "4,345 of 217,441 transactions flagged for review, about 2%.",
+    coverCaption: "About 2 in every 100 transactions were flagged for review. Positions are illustrative.",
+    colors: { field: "#17305a", shape: "#93caff" },
     description: "SQL audit queries and an Isolation Forest model flag unusual activity for review across 217,441 transactions; flagged activity is not presented as confirmed fraud.",
     tags: ["SQL (MySQL)", "Python", "Scikit-learn", "Excel VBA", "Power BI"],
     repository: "https://github.com/Jash275/Financial-Anomaly-Detection",
@@ -71,6 +80,9 @@ export const projects: PortfolioProject[] = [
   {
     name: "Data Quality & KPI Automation Pipeline",
     slug: "data-quality-kpi-automation-pipeline",
+    summary: "541,909 rows in, 397,884 valid rows kept.",
+    coverCaption: "Rows before cleaning (top) and after (bottom), to scale.",
+    colors: { field: "#0e3f49", shape: "#84e3d3" },
     description: "A modular Python pipeline checks 541,909 retail transactions and retains 397,884 valid records for KPI analysis and a formatted Excel report.",
     tags: ["Python", "Pandas", "OpenPyXL", "ETL", "Automation"],
     repository: "https://github.com/Jash275/Excel-Automation-Data-Cleaning-Pipeline",
@@ -92,8 +104,11 @@ export const projects: PortfolioProject[] = [
   {
     name: "Automotive MES Traceability & Analytics",
     slug: "automotive-mes-traceability-analytics",
+    summary: "A simulated assembly line where one supplier lot is traced to 148 of 600 units.",
+    coverCaption: "600 simulated units in build order. Bright squares used supplier lot L-CAL-2207.",
+    colors: { field: "#4a2e10", shape: "#ffc46b" },
     description: "A simulated automotive assembly-line MES using an ISA-95 model, PLC–MES interlocks, BOM verification, press and torque validation, and supplier-lot containment.",
-    tags: ["Python", "SQL", "SQLite", "Pytest", "FastAPI", "React", "ISA-95"],
+    tags: ["Python", "SQL", "SQLite", "Pytest", "Matplotlib", "ISA-95"],
     repository: "https://github.com/Jash275/Automotive-MES-Traceability-Analytics",
     icon: "factory",
     category: "Industrial Analytics",
@@ -114,7 +129,10 @@ export const projects: PortfolioProject[] = [
   {
     name: "Loan Portfolio Risk & Collection Analytics",
     slug: "loan-portfolio-risk-collection-analytics",
-    description: "An observational matched-pair framework compares defaulting borrowers with five healthy peers to identify behavioral signals ahead of loan default.",
+    summary: "On synthetic data, the median credit-score change falls 3 points below healthy peers, three months before default.",
+    coverCaption: "Median 3-month credit-score change against healthy peers, from 11 months before default to the month of default.",
+    colors: { field: "#2c2558", shape: "#c3b2ff" },
+    description: "An observational matched-pair study on synthetic loan data. It compares each defaulting borrower with five similar healthy borrowers to look for behaviour that changes before default.",
     tags: ["Python", "Pandas", "NumPy", "Scikit-learn"],
     repository: "https://github.com/Jash275/Loan-Portfolio-Risk-Collection-Analytics",
     icon: "loan",

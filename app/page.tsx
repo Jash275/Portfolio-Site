@@ -1,88 +1,67 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BiFolder, BiFile, BiArrowBack } from "react-icons/bi";
-import HeroSvg from "@/components/ui/icons/HeroSvg";
-import Social from "@/components/shared/Social";
-import TypingRole from "@/components/shared/TypingRole";
-import Job from "@/components/sections/Job";
+import AccountGrid from "@/components/home/AccountGrid";
+import ProjectGrid from "@/components/projects/ProjectGrid";
 import Education from "@/components/sections/Education";
+import Job from "@/components/sections/Job";
+import Section from "@/components/shared/Section";
+import Social from "@/components/shared/Social";
 
 export default function Home() {
   return (
-    <main id="content" className="max-w-7xl mx-auto md:px-16 px-4 sm:px-6 lg:mt-20 mt-8 sm:mt-12">
-      <section className="flex xl:flex-row flex-col xl:items-center items-start xl:justify-between justify-between gap-10 sm:gap-12 mb-16 sm:mb-20">
-        <div className="lg:max-w-2xl max-w-2xl min-w-0 w-full">
-          <div className="flex items-center gap-x-4 sm:gap-x-5 mb-5">
-            <div>
-              <Image
-                src="/images/profile.webp"
-                width={88}
-                height={88}
-                sizes="88px"
-                alt="Jash Jivani profile"
-                className="profile-photo rounded-2xl h-[72px] w-[72px] sm:h-[88px] sm:w-[88px] shrink-0 object-cover border border-zinc-700/80 shadow-sm"
-                priority
-              />
-            </div>
-            <div>
-              <div>
-                <h1 className="font-incognito font-bold tracking-tight text-3xl sm:text-5xl text-white">
-                  Jash Jivani
-                </h1>
-                <p className="text-xs sm:text-sm font-mono text-zinc-400 mt-1">
-                  IT Undergrad @ DJSCE Mumbai
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <TypingRole />
-          </div>
-
-          <div>
-            <p className="text-base text-zinc-300 leading-relaxed mb-5">
-              I am an Information Technology undergraduate with Honors in DevOps at Dwarkadas J. Sanghvi College of Engineering, working at the intersection of full-stack engineering, IT audit analytics, and Generative AI.
-            </p>
-            <p className="text-base text-zinc-400 leading-relaxed">
-              I build production-grade control tests, financial anomaly detection workflows, and automated ETL pipelines. My research paper on hybrid legal summarization and RAG-based question answering was accepted at ISICVA 2026.
-            </p>
-          </div>
-
-          <div>
-            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 mt-8">
-              <Link
-                href="/projects"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 transition-colors"
-              >
-                <BiFolder className="h-4 w-4" />
-                Explore Projects
-              </Link>
-              <Link
-                href="/resume"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-zinc-700 bg-zinc-800/80 px-5 py-2.5 text-sm font-semibold text-zinc-200 hover:bg-zinc-700/80 transition-colors"
-              >
-                <BiFile className="h-4 w-4" />
-                View Resume
-              </Link>
-            </div>
-          </div>
-
-          <div>
-            <Social />
+    <main id="content" className="page">
+      {/* The next section brings a 112px margin; the hero needs 72px. */}
+      <section className="grid gap-x-14 gap-y-12 pt-6 desk:-mb-10 desk:grid-cols-[5fr_7fr] desk:items-center">
+        <div className="min-w-0">
+          <h1 className="text-hero">I check every row, not just a sample.</h1>
+          <p className="mt-6 text-lead">
+            I&apos;m Jash Jivani, an IT undergraduate at DJSCE, Mumbai. I work on audit analytics, data pipelines and generative AI.
+          </p>
+          <p className="mt-4 text-muted">
+            Each square is one account from my IT audit project. The red ones broke an access rule. The data is synthetic and anonymised.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/projects" className="btn btn-primary">See projects</Link>
+            <a href="/resume/jash-jivani-resume.pdf" target="_blank" rel="noreferrer noopener" className="btn btn-secondary">
+              Open resume
+            </a>
           </div>
         </div>
-
-        {/* High-signal featured ISICVA'26 publication card */}
-        <div className="w-full xl:max-w-[420px] max-w-xl min-w-0 xl:self-center">
-          <div>
-            <HeroSvg />
-          </div>
+        <div className="min-w-0">
+          <AccountGrid />
         </div>
       </section>
 
-      <Education />
+      <Section title="Projects">
+        <ProjectGrid />
+      </Section>
+
+      <Section title="Research">
+        <p className="max-w-[34em]">
+          I co-authored a paper on hybrid legal summarization and retrieval-augmented question answering. It was accepted at ISICVA 2026.
+        </p>
+      </Section>
+
       <Job />
+      <Education />
+
+      <Section title="About">
+        <div className="flex flex-col gap-6 desk:flex-row desk:gap-10">
+          <Image
+            src="/images/profile.webp"
+            alt="Jash Jivani"
+            width={200}
+            height={200}
+            className="h-[120px] w-[120px] shrink-0 rounded-[6px] object-cover desk:h-[200px] desk:w-[200px]"
+          />
+          <div>
+            <p className="max-w-[34em]">
+              I&apos;m studying for a B.Tech in Information Technology with Honors in DevOps, graduating in 2027. My GPA is 8.99 out of 10. I&apos;m open to internships, research and technical roles.
+            </p>
+            <Social className="mt-4" />
+          </div>
+        </div>
+      </Section>
     </main>
   );
 }

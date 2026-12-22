@@ -1,27 +1,23 @@
-import Image from "next/image";
 import { educationData } from "@/data/education";
+import Section from "@/components/shared/Section";
+import Row from "./Row";
 
 export default function Education() {
   return (
-    <section className="mt-16 sm:mt-24 lg:mt-32">
-      <div><div className="mb-10 sm:mb-16"><h2 className="font-incognito text-3xl sm:text-4xl mb-4 font-bold tracking-tight">Education</h2></div></div>
-      <div className="grid lg:grid-cols-2 grid-cols-1 gap-x-12 gap-y-10">
-          {educationData.map((item, index) => (
-            <div key={item.id}>
-            <div className="education-row min-w-0 flex items-start gap-x-4 max-w-2xl">
-              <div className="education-logo-tile grid place-items-center bg-primary-bg border border-zinc-800 min-h-[68px] min-w-[68px] sm:min-h-[80px] sm:min-w-[80px] p-2 rounded-xl overflow-hidden shrink-0">
-                <Image src={item.logo} className="object-contain duration-300" alt={`${item.institution} logo`} width={56} height={56} />
-              </div>
-              <div className="min-w-0 flex flex-col items-start break-words">
-                <h3 className="text-xl font-semibold break-words">{item.institution}</h3>
-                <p>{item.degree}</p>
-                <time className="text-sm text-zinc-500 mt-2 tracking-wide uppercase break-words">{item.duration}</time>
-                <p className="text-sm text-zinc-500 mt-2">{item.score} | {item.location}</p>
-              </div>
-            </div>
-            </div>
-          ))}
-      </div>
-    </section>
+    <Section title="Education">
+      <ul>
+        {educationData.map((item, i) => (
+          <Row
+            key={item.id}
+            logo={item.logo}
+            aside={<h3 className={`font-semibold ${i === 0 ? "text-lead" : "text-body"}`}>{item.institution}</h3>}
+          >
+            <p className={i === 0 ? "text-lead" : ""}>{item.degree}</p>
+            <p className="mt-1 text-muted">{item.duration}</p>
+            <p className="mt-1 text-muted">{item.score}</p>
+          </Row>
+        ))}
+      </ul>
+    </Section>
   );
 }

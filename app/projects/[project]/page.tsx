@@ -7,6 +7,8 @@ import ProjectCover from "@/components/shared/ProjectCover";
 import CodeBlock from "@/components/shared/CodeBlock";
 
 type Props = { params: Promise<{ project: string }> };
+// Unknown projects get the 404 page straight from the server.
+export const dynamicParams = false;
 export function generateStaticParams() { return projects.map(({ slug }) => ({ project: slug })); }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { project: slug } = await params;

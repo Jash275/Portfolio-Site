@@ -102,6 +102,34 @@
     text-underline-offset: 4px;
   }
 
+  /* Reserves the canvas height before JavaScript runs, at the same 560px switch as AccountGrid. */
+  .account-grid {
+    container-type: inline-size;
+  }
+
+  .account-grid canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 44 / 55;
+    scroll-margin-top: 12px;
+  }
+
+  @container (min-width: 560px) {
+    .account-grid canvas {
+      aspect-ratio: 58 / 42;
+    }
+  }
+
+  .steer-pad {
+    display: none;
+  }
+
+  @media (max-width: 899px), (pointer: coarse) {
+    .steer-pad {
+      display: grid;
+    }
+  }
+
   .skip-link {
     position: absolute;
     left: 20px;
