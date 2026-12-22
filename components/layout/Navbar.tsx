@@ -10,33 +10,31 @@ const links = [
   { title: "Resume", href: "/resume" },
 ];
 
-export default function Navbar() {
+/** The logo is drawn on the server, so the artwork stays out of this page script. */
+export default function Navbar({ logo }: { logo: React.ReactNode }) {
   const pathname = usePathname();
 
   return (
-    <header className="page flex h-[72px] items-center justify-between gap-6">
-      <Link href="/" className="inline-flex min-h-[44px] items-center text-[19px] font-semibold">
+    <header className="page top">
+      <Link href="/" className="brand">
+        {logo}
         Jash Jivani
       </Link>
-      <nav aria-label="Main" className="site-nav hidden desk:block">
-        <ul className="flex gap-8">
-          {links.map(({ title, href }) => (
-            <li key={href}>
-              <Link
-                href={href}
-                aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined}
-                className="inline-flex min-h-[44px] items-center decoration-2 underline-offset-[6px] hover:underline aria-[current=page]:underline"
-              >
-                {title}
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <nav aria-label="Main">
+        {links.map(({ title, href }) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined}
+          >
+            {title}
+          </Link>
+        ))}
       </nav>
       <MobileMenu pathname={pathname} links={[{ title: "Home", href: "/" }, ...links]} />
       {/* The menu button needs JavaScript, so without it the plain links are shown at every width. */}
       <noscript>
-        <style>{".site-nav{display:block}.menu-button{display:none}.site-nav ul{gap:16px}"}</style>
+        <style>{"@media(max-width:899px){.top,.top>nav{gap:16px}.top>nav{display:flex}.menu-btn{display:none}}"}</style>
       </noscript>
     </header>
   );

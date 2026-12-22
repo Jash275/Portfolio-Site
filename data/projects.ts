@@ -11,7 +11,7 @@ export const projects: PortfolioProject[] = [
     slug: "it-audit-user-access-control-analysis",
     summary: "Tested all 2,398 accounts and found 1,065 exceptions, 44.4%.",
     coverCaption: "The first 600 of 2,398 accounts. Bright squares are exceptions.",
-    colors: { field: "#1b3b2d", shape: "#ff8068" },
+    colors: { field: "#1b3b2d", shape: "#ff6b57" },
     description: "Full-population access-control testing across 2,398 accounts identified 1,065 exceptions (44.4%) across provisioning, deprovisioning, inactive accounts and privileged access.",
     tags: ["Power BI", "DAX", "Excel", "Risk Matrix"],
     repository: "https://github.com/Jash275/IT-Audit-User-Access-Control-Analysis",

@@ -10,11 +10,11 @@ export default function Education() {
           <Row
             key={item.id}
             logo={item.logo}
-            aside={<h3 className={`font-semibold ${i === 0 ? "text-lead" : "text-body"}`}>{item.institution}</h3>}
+            aside={<h3 className={`font-semibold ${i === 0 ? "lead" : ""}`}>{item.institution}</h3>}
           >
-            <p className={i === 0 ? "text-lead" : ""}>{item.degree}</p>
-            <p className="mt-1 text-muted">{item.duration}</p>
-            <p className="mt-1 text-muted">{item.score}</p>
+            <p className={i === 0 ? "lead" : ""}>{item.degree}</p>
+            <p className="mt-1 muted">{item.duration}</p>
+            <p className="mt-1 muted">{item.score}</p>
           </Row>
         ))}
       </ul>

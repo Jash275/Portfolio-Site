@@ -11,15 +11,15 @@ export default function NotFoundComponent() {
             y={Math.floor(i / 12) * 24}
             width="20"
             height="20"
-            className={i === 31 ? "fill-coral" : "fill-rule"}
+            className={i === 31 ? "fill-alert" : "fill-brick-dark"}
           />
         ))}
       </svg>
-      <h1 className="mt-10 text-page">This page isn&apos;t here.</h1>
-      <p className="mt-5 text-lead">The address may be old or mistyped.</p>
+      <h1 className="mt-10 ">This page isn&apos;t here.</h1>
+      <p className="mt-5 lead">The address may be old or mistyped.</p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/" className="btn btn-primary">Go to home</Link>
-        <Link href="/projects" className="btn btn-secondary">See projects</Link>
+        <Link href="/" className="btn primary">Go to home</Link>
+        <Link href="/projects" className="btn">See projects</Link>
       </div>
     </main>
   );

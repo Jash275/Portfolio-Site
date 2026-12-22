@@ -20,7 +20,7 @@ export default function CopyButton({ text }: { text: string }) {
   }
 
   return (
-    <button type="button" onClick={copy} className="btn btn-secondary">
+    <button type="button" onClick={copy} className="btn">
       <span aria-live="polite">{label}</span>
     </button>
   );

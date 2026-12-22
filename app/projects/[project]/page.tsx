@@ -38,16 +38,16 @@ export default async function Project({ params }: Props) {
 
   return (
     <main id="content" className="page">
-      <Link href="/projects" className="link inline-flex min-h-[44px] items-center">All projects</Link>
-      <h1 className="mt-4 max-w-[18em] text-page">{project.name}</h1>
-      <p className="mt-5 max-w-[34em] text-lead">{project.description}</p>
-      <a href={project.repository} target="_blank" rel="noreferrer noopener" className="btn btn-primary mt-8">
+      <Link href="/projects" className="inline-flex min-h-[44px] items-center">All projects</Link>
+      <h1 className="mt-4 max-w-[18em] ">{project.name}</h1>
+      <p className="mt-5 max-w-[34em] lead">{project.description}</p>
+      <a href={project.repository} target="_blank" rel="noreferrer noopener" className="btn primary mt-8">
         View code on GitHub
       </a>
 
       <figure className="mt-12 rounded-[6px] p-[22px] desk:p-12" style={{ backgroundColor: project.colors.field }}>
         <ProjectShape slug={project.slug} color={project.colors.shape} className="h-auto max-h-[320px] w-full" />
-        <figcaption className="mt-6 max-w-[34em] text-small">{project.coverCaption}</figcaption>
+        <figcaption className="mt-6 max-w-[34em] text-[16px]">{project.coverCaption}</figcaption>
       </figure>
 
       <Section title="Key results">
@@ -59,7 +59,7 @@ export default async function Project({ params }: Props) {
           <div className="grid gap-5 desk:grid-cols-2">
             {project.gallery.map(({ src, alt, width, height }, i) => (
               <figure key={src} className={`min-w-0 ${i === 0 ? "desk:col-span-2" : ""}`}>
-                <a href={src} target="_blank" className="block rounded-[6px] bg-raised p-2">
+                <a href={src} target="_blank" className="block rounded-[6px] bg-panel p-2">
                   <Image
                     src={src}
                     alt={`${alt}, open full size`}
@@ -69,7 +69,7 @@ export default async function Project({ params }: Props) {
                     className="h-auto w-full"
                   />
                 </a>
-                <figcaption className="mt-3 text-small text-muted">{alt}</figcaption>
+                <figcaption className="mt-3 text-[16px] muted">{alt}</figcaption>
               </figure>
             ))}
           </div>
@@ -95,7 +95,7 @@ export default async function Project({ params }: Props) {
           </div>
           {project.structure && (
             <>
-              <h3 className="mb-5 mt-10 text-title">Project structure</h3>
+              <h3 className="mb-5 mt-10 ">Project structure</h3>
               <Bullets items={project.structure} />
             </>
           )}

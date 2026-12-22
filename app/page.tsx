@@ -13,16 +13,16 @@ export default function Home() {
       {/* The next section brings a 112px margin; the hero needs 72px. */}
       <section className="grid gap-x-14 gap-y-12 pt-6 desk:-mb-10 desk:grid-cols-[5fr_7fr] desk:items-center">
         <div className="min-w-0">
-          <h1 className="text-hero">I check every row, not just a sample.</h1>
-          <p className="mt-6 text-lead">
+          <h1>I check every row, not just a sample.</h1>
+          <p className="mt-6 lead">
             I&apos;m Jash Jivani, an IT undergraduate at DJSCE, Mumbai. I work on audit analytics, data pipelines and generative AI.
           </p>
-          <p className="mt-4 text-muted">
+          <p className="mt-4 muted">
             Each square is one account from my IT audit project. The red ones broke an access rule. The data is synthetic and anonymised.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/projects" className="btn btn-primary">See projects</Link>
-            <a href="/resume/jash-jivani-resume.pdf" target="_blank" rel="noreferrer noopener" className="btn btn-secondary">
+            <Link href="/projects" className="btn primary">See projects</Link>
+            <a href="/resume/jash-jivani-resume.pdf" target="_blank" rel="noreferrer noopener" className="btn">
               Open resume
             </a>
           </div>

@@ -13,9 +13,9 @@ export default function Job() {
             darkTile={job.darkLogoTile}
             aside={
               <>
-                <h3 className="text-title">{job.company}</h3>
+                <h3>{job.company}</h3>
                 <p className="mt-2">{job.role}</p>
-                <p className="mt-1 text-small text-muted">{job.duration} | {job.workplaceType}</p>
+                <p className="mt-1 text-[16px] muted">{job.duration} | {job.workplaceType}</p>
               </>
             }
           >

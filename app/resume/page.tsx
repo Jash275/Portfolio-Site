@@ -18,10 +18,10 @@ export default function Resume() {
     <main id="content" className="page">
       <PageHeading title="Resume" description="One page, PDF." />
       <div className="flex flex-wrap gap-3">
-        <a href={pdf} target="_blank" rel="noreferrer noopener" className="btn btn-primary">Open resume</a>
-        <a href={pdf} download="Jash_Jivani_Resume.pdf" className="btn btn-secondary">Download resume</a>
+        <a href={pdf} target="_blank" rel="noreferrer noopener" className="btn primary">Open resume</a>
+        <a href={pdf} download="Jash_Jivani_Resume.pdf" className="btn">Download resume</a>
       </div>
-      <div className="mt-10 hidden rounded-[6px] bg-raised p-2 desk:block">
+      <div className="mt-10 hidden rounded-[6px] bg-panel p-2 desk:block">
         <iframe title="Resume of Jash Jivani" src={pdf} loading="lazy" className="block h-[80dvh] min-h-[600px] w-full" />
       </div>
     </main>

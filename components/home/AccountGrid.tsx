@@ -64,12 +64,12 @@ function createGrid(canvas: HTMLCanvasElement, onChange: (view: View) => void) {
     ctx.clearRect(0, 0, width, rows * cell);
     for (let i = 0; i < TOTAL; i++) {
       const bad = FLAGS[i] !== "0";
-      if (seen[i]) square(i, bad ? "#ff8068" : "#86ad97", bad ? 0.84 : 0.42);
-      else square(i, bad && mode === "idle" ? "#c25a49" : "#2b4d3d", 0.84);
+      if (seen[i]) square(i, bad ? "#ff6b57" : "#c9a3b5", bad ? 0.84 : 0.42);
+      else square(i, bad && mode === "idle" ? "#a5483e" : "#4b2436", 0.84);
     }
     if (mode !== "steer") return;
     const shown = reducedMotion() ? 1 : body.length;
-    for (let k = shown - 1; k >= 0; k--) square(body[k][1] * cols + body[k][0], k ? "#cfe0d2" : "#ffffff", 0.88);
+    for (let k = shown - 1; k >= 0; k--) square(body[k][1] * cols + body[k][0], k ? "#ffd27a" : "#ffffff", 0.88);
   }
 
   function check(i: number) {
@@ -278,7 +278,7 @@ export default function AccountGrid() {
       type="button"
       aria-label={label}
       onClick={() => grid.current?.turn(direction)}
-      className={`btn btn-secondary h-14 w-14 !p-0 ${place}`}
+      className={`btn h-14 w-14 justify-center !p-0 ${place}`}
     >
       <svg viewBox="0 0 24 24" className="h-6 w-6 fill-none stroke-current stroke-2" aria-hidden="true">
         <path d={path} />
@@ -313,16 +313,16 @@ export default function AccountGrid() {
               {arrow("Right", RIGHT, "M9 5l7 7-7 7", "col-start-3 row-start-2")}
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <button type="button" className="btn btn-secondary" onClick={() => grid.current?.sweep(true)}>Finish it for me</button>
-              <button type="button" className="btn btn-secondary" onClick={() => grid.current?.stop()}>Stop</button>
+              <button type="button" className="btn" onClick={() => grid.current?.sweep(true)}>Finish it for me</button>
+              <button type="button" className="btn" onClick={() => grid.current?.stop()}>Stop</button>
               <p className="tabular-nums">{format(view.checked)} checked, {format(view.found)} exceptions found</p>
             </div>
           </>
         ) : (
           <div className="flex flex-wrap gap-3">
-            <button type="button" className="btn btn-secondary" onClick={() => grid.current?.sample()}>Check a sample of 60</button>
-            <button type="button" className="btn btn-secondary" onClick={() => grid.current?.sweep()}>Check all 2,398</button>
-            <button type="button" ref={steerButton} className="btn btn-secondary" onClick={startSteering}>Steer it yourself</button>
+            <button type="button" className="btn" onClick={() => grid.current?.sample()}>Check a sample of 60</button>
+            <button type="button" className="btn" onClick={() => grid.current?.sweep()}>Check all 2,398</button>
+            <button type="button" ref={steerButton} className="btn" onClick={startSteering}>Steer it yourself</button>
           </div>
         )}
         <p aria-live="polite" className="mt-4 min-h-[3.1em]">{statusText(view)}</p>

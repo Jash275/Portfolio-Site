@@ -18,43 +18,27 @@ export default function MobileMenu({ pathname, links }: Props) {
 
   return (
     <>
-      <button
-        type="button"
-        aria-haspopup="dialog"
-        onClick={() => dialog.current?.showModal()}
-        className="menu-button btn btn-secondary desk:hidden"
-      >
+      <button type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()} className="btn menu-btn">
         Menu
       </button>
-      <dialog
-        ref={dialog}
-        aria-label="Menu"
-        className="m-0 h-[100dvh] max-h-none w-full max-w-none overflow-y-auto bg-raised p-0 text-ink"
-      >
-        <div className="page pb-12">
-          <div className="flex h-[72px] items-center justify-end">
-            <button type="button" onClick={close} className="btn btn-secondary">
-              Close
-            </button>
-          </div>
-          <nav aria-label="Menu">
-            <ul className="mt-6 border-t border-rule">
-              {links.map(({ title, href }) => (
-                <li key={href} className="border-b border-rule">
-                  <Link
-                    href={href}
-                    onClick={close}
-                    aria-current={pathname === href || (href !== "/" && pathname.startsWith(`${href}/`)) ? "page" : undefined}
-                    className="flex h-16 items-center text-[32px] font-semibold tracking-[-0.015em] decoration-2 underline-offset-[6px] aria-[current=page]:underline"
-                  >
-                    {title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <Social className="mt-6" />
+      <dialog ref={dialog} aria-label="Menu" className="menu">
+        <div className="flex justify-end">
+          <button type="button" onClick={close} className="btn">Close</button>
         </div>
+        <nav aria-label="Menu" className="mt-4">
+          {links.map(({ title, href }) => (
+            <Link
+              key={href}
+              href={href}
+              onClick={close}
+              aria-current={pathname === href || (href !== "/" && pathname.startsWith(`${href}/`)) ? "page" : undefined}
+            >
+              <span className="pane" />
+              {title}
+            </Link>
+          ))}
+        </nav>
+        <Social className="mt-4" />
       </dialog>
     </>
   );

@@ -8,7 +8,7 @@ export default function Social({ names, className = "" }: { names?: string[]; cl
           <a
             href={url}
             {...(url.startsWith("mailto:") ? {} : { target: "_blank", rel: "noreferrer noopener" })}
-            className="link inline-flex min-h-[44px] min-w-[44px] items-center"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center"
           >
             {name}
           </a>
