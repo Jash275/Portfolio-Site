@@ -7,7 +7,7 @@ export default function Footer() {
         <div className="flex flex-col gap-x-12 gap-y-4 desk:flex-row desk:items-center desk:justify-between">
           <p className="max-w-[34em]">
             Have a role or project in mind? Email me at{" "}
-            <a href="mailto:jashjivani999@gmail.com" className="link">jashjivani999@gmail.com</a>.
+            <a href="mailto:jashjivani999@gmail.com" className="link py-3">jashjivani999@gmail.com</a>.
           </p>
           <Social names={["GitHub", "LinkedIn"]} />
         </div>

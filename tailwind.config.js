@@ -32,10 +32,6 @@ module.exports = {
         coral: token("coral"),
         "coral-dim": token("coral-dim"),
         checked: token("checked"),
-        // Old names, used until the last page is redesigned.
-        "primary-color": "#33E092",
-        "secondary-color": "#0CCE6B",
-        "primary-bg": "rgba(39, 39, 43, 0.4)",
       },
     },
   },
