@@ -78,13 +78,13 @@
   .street{position:relative;height:74px;background:var(--street)}.taxi{position:absolute;right:6%;bottom:16px;width:132px}
   .bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:16px}
   /* game dialog */
-  dialog.job{border:0;padding:0;width:min(980px,100vw - 24px);max-height:94dvh;background:var(--panel);color:var(--ink);border-radius:14px;overflow:auto}dialog::backdrop{background:#170b12d9}
+  dialog.job{border:0;padding:0;width:min(980px,100vw - 24px);max-width:none;max-height:94dvh;background:var(--panel);color:var(--ink);border-radius:14px;overflow:auto}dialog::backdrop{background:#170b12d9}
   .job .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.job .info{padding:22px 24px 24px}.job h2{font-size:30px;margin-bottom:6px}
   .job .play{background:var(--night);min-height:430px;padding:24px;display:flex;flex-direction:column;justify-content:center}
   .card-q{background:var(--ink);color:var(--night);border-radius:8px;padding:16px 20px;max-width:340px;margin-bottom:14px}
-  .dots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  .dots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.dots button{height:46px;touch-action:manipulation}.dots svg{height:100%}
   /* shift report: the only light surface, because it is paper */
-  dialog.rep{width:min(620px,100vw - 24px);background:var(--ink);color:var(--night);border-radius:6px}.paper{padding:clamp(22px,5vw,40px)}.paper h2{font-size:38px}
+  dialog.rep{width:min(620px,100vw - 24px);background:var(--ink);color:var(--night);border-radius:6px}.paper{padding:clamp(22px,5vw,40px)}.paper h2{font-size:38px;outline:none}
   .paper table{width:100%;border-collapse:collapse;margin:18px 0}.paper th,.paper td{text-align:left;padding:9px 0;border-bottom:1px solid #c9a98f;vertical-align:top}.paper th{font-weight:600;padding-right:16px}
   .paper .row{margin-top:20px}.paper .btn{border-color:var(--night)}.paper .btn.dark{background:var(--night);color:var(--ink)}.paper :focus-visible{outline-color:var(--night)}
   /* lobby directory (home) */
@@ -128,6 +128,7 @@
   .cards,.shots,.skill{grid-template-columns:minmax(0,1fr)}.shots figure{grid-column:auto!important}
   .entry{grid-template-columns:56px minmax(0,1fr)}.entry .when{grid-column:2}
   .about{flex-direction:column;align-items:flex-start;gap:32px;padding-top:12px}.badge{width:210px}main{padding-bottom:96px}}
+  @media(max-width:359px){.job .play{padding-inline:12px}.dots{gap:0}}
   .skip-link{position:absolute;left:20px;top:12px;z-index:10}.skip-link:not(:focus){transform:translateY(-200px)}
   /* Account grid: reserves the canvas height before JavaScript runs, at the same 560px switch as AccountGrid. */
   .account-grid{container-type:inline-size}

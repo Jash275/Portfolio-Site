@@ -1,4 +1,5 @@
 import { AUDIT_FLAGS } from "@/data/auditFlags";
+import { SCORE_GAP } from "@/data/scoreGap";
 
 const CELL = 12;
 const SQUARE = 9.36;
@@ -19,7 +20,6 @@ function Squares({ columns, rows, marked }: { columns: number; rows: number; mar
 }
 
 const FINDINGS = [81, 77, 61, 42, 29, 28, 23, 21, 7, 6, 3, 3, 3, 2];
-const SCORE_GAP = [0, 0, 0, 0, 0, 0, -1, -1, -3, -3, -3, -3];
 
 const shapes: Record<string, { width: number; drawing: React.ReactNode }> = {
   "it-audit-user-access-control-analysis": {
