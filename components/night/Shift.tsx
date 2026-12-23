@@ -109,7 +109,7 @@ export default function Shift({ sky, moon, taxi, inspector: inspectorArt, drawin
                   <Link
                     key={key}
                     href={`/projects/${slug}`}
-                    aria-label={on ? `${label}, ${fact}, light on` : `${label}, light off`}
+                    aria-label={on ? `${label}, ${fact}, light on` : `${i === 0 && !lights.length ? "Start here, " : ""}${label}, light off`}
                     className={on ? "r on" : "r"}
                     onPointerEnter={(event) => event.pointerType === "mouse" && inspector.current?.goTo(i)}
                     onFocus={() => inspector.current?.goTo(i)}
@@ -117,7 +117,7 @@ export default function Shift({ sky, moon, taxi, inspector: inspectorArt, drawin
                     onKeyDown={(event) => onKeyDown(event, i)}
                   >
                     {drawings[i]}
-                    {i === 0 && !lights.length && <em className="start needs-js">Start here</em>}
+                    {i === 0 && !lights.length && <em className="start needs-js">Start here </em>}
                     <span>{label}<small>{fact}</small></span>
                   </Link>
                 );
