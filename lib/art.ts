@@ -39,7 +39,7 @@ mes:['#a4651d','#613a0e',()=>
  +[78,248,392].map((x,i)=>cr(x,142,22,K)+cr(x,142,13,i===1?'#ffc46b':'#d8c3ad')+cr(x,142,4,K)+rep(5,j=>cr(x+8.5*Math.cos(j*1.257),142+8.5*Math.sin(j*1.257),1.8,K))).join('')
  +rc(306,118,26,46,'#e0562f',3)+ln('M319 120L300 84L262 98',"#e0562f",13)+cr(300,84,9,C)+cr(319,120,8,C)+ln('M262 98V116','#d8c3ad',9)],
 loan:['#5646a3','#332869',()=>
-  rc(34,52,244,122,'#2c2258',6)+ln('M52 84H260','#fff1df',3,'opacity=".45" stroke-dasharray="1 8"')+ln('M52 84H154L172 100H190L208 140H258','#c3b2ff',7)+cr(208,140,9,R,'class="lit"')+ln('M208 60V166',L,2,'class="lit" stroke-dasharray="6 6"')
+  rc(34,52,244,122,'#2c2258',6)+ln('M52 84H260','#fff1df',3,'opacity=".45" stroke-dasharray="1 8"')+'<g class="answer">'+ln('M52 84H154L172 100H190L208 140H258','#c3b2ff',7)+cr(208,140,9,R,'class="lit"')+ln('M208 60V166',L,2,'class="lit" stroke-dasharray="6 6"')+'</g>'
  +rc(318,148,138,10,'#8c5a3c',2)+rc(326,158,8,42,'#6d432c')+rc(440,158,8,42,'#6d432c')+rc(330,96,50,52,C,4)+rc(330,96,50,14,R,4)+rep(6,i=>rc(337+(i%3)*13,117+Math.floor(i/3)*14,9,9,i===2?'#8f7ae0':'#dcc7b8',2))
  +rep(4,i=>`<ellipse cx="418" cy="${143-i*9}" rx="21" ry="7" fill="${i%2?'#ffc46b':'#d9983f'}"/>`)]};
 // Rooms for the other pages: library (Research), store (Skills), desk (Resume), vacant (404).

@@ -10,4 +10,7 @@ export const rooms: { key: RoomKey; label: string; fact: string; slug: string }[
   { key: "loan", label: "Loan risk", fact: "Gap seen 3 months early", slug: "loan-portfolio-risk-collection-analytics" },
 ];
 
+/** The safe number of a room is the last digit of its fact. The safe opens with all six. */
+export const digitOf = (fact: string) => fact.match(/\d(?!.*\d)/)![0];
+
 export const roomOf = (slug: string) => rooms.find((item) => item.slug === slug)!.key;
