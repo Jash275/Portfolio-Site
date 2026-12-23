@@ -15,7 +15,7 @@ Open http://localhost:3000 (or the port printed by Next.js). To lint and create 
 
 - `app/`: Next.js routes, metadata, robots, and sitemap
 - `components/layout/`: navbar, mobile menu, and footer
-- `components/night/`: the building on the home page, the lift and inspector, the six games and the shift report
+- `components/night/`: the building on the home page, the lift and inspector, the six games, the safe and the shift report
 - `components/art/`: small components that place the drawings from `lib/art.ts`
 - `components/projects/`: project cards, the charts made from each project's data, and the account grid of the IT audit
 - `components/sections/`: education and work experience sections

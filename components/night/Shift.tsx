@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { rooms } from "@/data/rooms";
+import { digitOf, rooms } from "@/data/rooms";
 import { turnOffAll, turnOnAll, useLights } from "@/lib/lights";
 import { createInspector, isPhone } from "./inspector";
 import { useJobDialog } from "./useJobDialog";
@@ -42,6 +42,12 @@ export default function Shift({ sky, moon, taxi, inspector: inspectorArt, drawin
     onFail: (next) => router.push(next === "report" ? "/projects" : `/projects/${rooms[lastRoom.current].slug}`),
   });
 
+  /** The next dark room, or the safe when every light is on. */
+  function openNext() {
+    if (allOn) lastRoom.current = -1;
+    show(rooms.find(({ key }) => !lights.includes(key))?.key ?? "report");
+  }
+
   function onRoomClick(event: React.MouseEvent, i: number) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -70,16 +76,24 @@ export default function Shift({ sky, moon, taxi, inspector: inspectorArt, drawin
           <div>
             <h1>Take a night shift with me.</h1>
             <p>I&apos;m Jash Jivani, an IT undergraduate at DJSCE, Mumbai. I work on audit analytics, data pipelines and generative AI.</p>
-            <p className="muted">Six rooms, six of my projects. Do each job for 20 seconds and the light comes on.</p>
+            <p className="muted">Six rooms, six of my projects. Do the job in a room to turn on its light and get a number. Six numbers open the safe.</p>
             <div className="row mt-6">
               <button
                 type="button"
                 className="btn primary needs-js"
-                onClick={() => show((rooms.find(({ key }) => !lights.includes(key)) ?? rooms[0]).key)}
+                onClick={openNext}
               >
-                Start the shift
+                {allOn ? "Open the safe" : lights.length ? "Next room" : "Start the shift"}
               </button>
               <a href="/resume/jash-jivani-resume.pdf" target="_blank" rel="noreferrer noopener" className="btn">Open resume</a>
+            </div>
+            <div className="status needs-js">
+              <p aria-live="polite">{allOn ? "All six lights are on." : `${lights.length} of 6 lights on`}</p>
+              <ul aria-hidden="true">
+                {rooms.map(({ key, fact }) => (
+                  <li key={key} className="digit" data-on={lights.includes(key)}>{lights.includes(key) ? digitOf(fact) : ""}</li>
+                ))}
+              </ul>
             </div>
           </div>
           <div>
@@ -103,6 +117,7 @@ export default function Shift({ sky, moon, taxi, inspector: inspectorArt, drawin
                     onKeyDown={(event) => onKeyDown(event, i)}
                   >
                     {drawings[i]}
+                    {i === 0 && !lights.length && <em className="start needs-js">Start here</em>}
                     <span>{label}<small>{fact}</small></span>
                   </Link>
                 );
@@ -115,15 +130,10 @@ export default function Shift({ sky, moon, taxi, inspector: inspectorArt, drawin
         <div className="street">{taxi}</div>
       </section>
       <div className="page bar needs-js">
-        <p aria-live="polite">{allOn ? "All six lights are on. Shift done." : `${lights.length} of 6 lights on`}</p>
+        <p>{allOn ? "Shift done." : "No time to play?"}</p>
         <button type="button" className="btn" onClick={allOn ? turnOffAll : turnOnAll}>
           {allOn ? "Start again" : "Turn on all the lights"}
         </button>
-        {allOn && (
-          <button type="button" className="btn primary" onClick={() => { lastRoom.current = -1; show("report"); }}>
-            Read the shift report
-          </button>
-        )}
       </div>
       {dialog}
       {/* Without JavaScript the rooms are plain links, shown with their lights on. */}
